@@ -1,0 +1,8 @@
+{
+  "measured": "2026-12-08",
+  "url": "https://chronos-reverse.shantpaulchanditala.workers.dev/",
+  "method": "Playwright Chromium (desktop, 1280x900), three cold page loads, largest-contentful-paint entry from PerformanceObserver",
+  "largest_contentful_paint_ms": [452, 256, 212],
+  "initial_js_gzip_bytes": 13226,
+  "initial_js_note": "gzip -c of the entry chunk in site/dist/assets (the search worker, 7,035 B, and the signature panel, 989 B, load separately)"
+}

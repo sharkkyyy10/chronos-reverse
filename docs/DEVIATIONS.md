@@ -6,6 +6,14 @@ Everything below differs from `docs/BUILD_PLAN.md`, with the reason.
 
 - **CSP:** the meta tag omits `frame-ancestors`. Browsers ignore that directive in a `<meta>` tag
   and log a console error, which would fail the required zero-console-errors test.
+- **`scripts/deploy.sh` accepts HTTP 202 for asset-upload buckets.** The live Cloudflare API
+  answers 202 for every bucket except the last; the verbatim script stopped with "unexpected HTTP
+  202" on the first real deploy.
+- **`scripts/deploy.sh` SPA smoke check uses `grep … >/dev/null` instead of `grep -q`.** Under
+  `set -o pipefail`, `grep -q` exits at the first match, curl then fails writing (exit 23) and the
+  check reported a failure on a healthy deployment. Nothing else in the appendix files changed.
+- **Performance, measured on the live site:** Largest Contentful Paint 0.21–0.45 s (three desktop
+  Chromium loads); initial JavaScript 13 kB gzipped. Recorded in `results/site_perf.json`.
 - **MBB validator:** section 12 names `scripts/validate_mbb.py`; the appendix and `check.sh` use
   `scripts/validate_mbb.mjs`. The appendix version is the one shipped.
 
