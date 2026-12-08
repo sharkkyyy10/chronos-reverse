@@ -32,6 +32,8 @@ _HEAD = struct.Struct("<4sBBBB")
 _MID = struct.Struct("<HIIH")
 MAX_WIDTH = 65535
 MAX_OUTPUT_BITS = 1 << 34
+MAX_WORK = 1 << 32
+"""Upper bound on ``steps * width`` (cell updates) a container may ask for, so untrusted input stays cheap."""
 
 
 class CrevError(ValueError):
@@ -89,14 +91,24 @@ def header_size(n_rules: int) -> int:
 
 
 def run_rows(p: Program) -> Bits:
-    """Run the program and return its output rows (the last ``rows`` rows of the trajectory)."""
-    if p.output_bits() > MAX_OUTPUT_BITS:
-        raise CrevError("output too large")
+    """Run the program and return its output rows (the last ``rows`` rows of the trajectory).
+
+    Only the output rows are kept in memory; the steps before them advance a packed state.
+    """
+    if p.output_bits() > MAX_OUTPUT_BITS or p.steps * p.width > MAX_WORK:
+        raise CrevError("program asks for more work than this decoder allows")
+    lead = p.steps + p.seed_rows - p.rows  # trajectory rows before the first output row
     if p.construction == "second-order":
-        traj = second_order.trajectory(p.seed, p.rules[0], p.radius, p.steps)
-    else:
-        traj = feistel.trajectory(p.seed[0], p.rules, p.radius, p.steps)
-    return traj[-p.rows :]
+        rule = p.rules[0]
+        if lead == 0:
+            return second_order.trajectory(p.seed, rule, p.radius, p.steps)
+        packed = pack(p.seed)
+        a, b = second_order.run(packed[0], packed[1], p.width, rule, p.radius, lead - 1)
+        start = unpack(np.stack([a, b]), p.width)  # rows lead-1 and lead
+        return second_order.trajectory(start, rule, p.radius, p.rows - 1)[1:]
+    row = feistel.run(p.seed[0], p.rules, p.radius, lead)
+    schedule = tuple(p.rules[(lead + i) % len(p.rules)] for i in range(len(p.rules)))
+    return feistel.trajectory(row, schedule, p.radius, p.rows - 1)
 
 
 def expand(p: Program) -> bytes:
@@ -146,8 +158,12 @@ def decode(data: bytes) -> tuple[Program, int]:
         (crc,) = struct.unpack_from("<I", data, off)
         construction = _NAMES[cons]
         seed_rows = second_order.SEED_ROWS if construction == "second-order" else feistel.SEED_ROWS
-        raw = zlib.decompress(blob, bufsize=seed_rows * n_words(width) * 8)
-        if width < 1 or len(raw) != seed_rows * n_words(width) * 8:
+        if width < 1:
+            raise CrevError("width must be positive")
+        expected = seed_rows * n_words(width) * 8
+        inflater = zlib.decompressobj()
+        raw = inflater.decompress(blob, expected + 1)
+        if len(raw) != expected or not inflater.eof or inflater.unconsumed_tail:
             raise CrevError("seed size does not match width")
         words = np.frombuffer(raw, dtype="<u8").astype(np.uint64).reshape(seed_rows, n_words(width))
         seed = unpack(words, width)
