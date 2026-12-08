@@ -393,3 +393,30 @@ html[data-motion="on"] .dl-bar {
     padding: 0 calc(var(--u) * 2);
   }
 }
+
+.sig-form {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--u) calc(var(--u) * 2);
+  align-items: center;
+  max-width: 640px;
+}
+
+.sig-form input {
+  font: inherit;
+  padding: var(--u);
+  border: 1px solid var(--graphite);
+  background: #fff;
+  min-width: 0;
+}
+
+.sig-canvas {
+  margin-top: calc(var(--u) * 3);
+  max-width: 384px;
+}
+
+@media (max-width: 560px) {
+  .sig-form {
+    grid-template-columns: 1fr;
+  }
+}

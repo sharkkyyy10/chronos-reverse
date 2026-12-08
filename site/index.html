@@ -237,6 +237,27 @@
         </ul>
       </section>
 
+      <section id="signature" class="moonshot" aria-labelledby="sig-title" hidden>
+        <h2 id="sig-title">Proof-of-generation signature</h2>
+        <p>
+          Your name becomes a seed (its SHA-256 as the second row, zeros as the first). Rule 30 in the
+          second-order form grows it for 256 steps into a pattern no other name produces. Anyone can
+          check authorship by running the rule backwards from the last two rows: it must land exactly on
+          that name's seed. This is generative-art practice (signed outputs) on reversible automata; it
+          claims nothing cryptographic beyond SHA-256 itself.
+        </p>
+        <form id="sig-form" class="sig-form">
+          <label for="sig-name">Name</label>
+          <input id="sig-name" name="name" autocomplete="off" value="Ada Lovelace" maxlength="200" />
+          <button type="submit" class="btn">Grow signature</button>
+          <label for="sig-check">Verify against</label>
+          <input id="sig-check" name="check" autocomplete="off" value="Ada Lovelace" maxlength="200" />
+          <button type="button" class="btn" id="sig-verify">Verify</button>
+        </form>
+        <canvas id="sig-canvas" class="ca-canvas sig-canvas" role="img" aria-label="Generative signature pattern"></canvas>
+        <p id="sig-status" data-testid="sig-status" aria-live="polite"></p>
+      </section>
+
       <section id="reproduce" aria-labelledby="reproduce-title">
         <h2 id="reproduce-title">Reproduce</h2>
         <pre><code>git clone https://github.com/sharkkyyy10/chronos-reverse

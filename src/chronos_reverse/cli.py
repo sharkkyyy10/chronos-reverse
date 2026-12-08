@@ -160,6 +160,40 @@ def vectors(
     typer.echo(f"wrote {out}")
 
 
+MOONSHOT = os.environ.get("MOONSHOT", "1") == "1"
+
+
+@app.command(hidden=not MOONSHOT)
+def sign(
+    name: str = typer.Argument(..., help="The name to grow into a signature."),
+    out: Path = typer.Option(Path("signature.bin"), "--out", help="Writes the last two rows (64 bytes)."),
+) -> None:
+    """Grow a name into a generative signature (rule 30, second-order, 256 steps)."""
+    from chronos_reverse import signature
+    from chronos_reverse.bits import rows_to_bytes
+
+    out.write_bytes(rows_to_bytes(signature.pattern(name)[-2:]))
+    typer.echo(f"wrote {out}")
+
+
+@app.command(name="verify", hidden=not MOONSHOT)
+def verify_cmd(
+    path: Path = typer.Argument(..., exists=True, dir_okay=False, help="A signature file (64 bytes)."),
+    name: str = typer.Argument(..., help="The claimed name."),
+) -> None:
+    """Run a signature backwards and check that it lands on the name's seed."""
+    from chronos_reverse import signature
+    from chronos_reverse.bits import bytes_to_rows
+
+    data = path.read_bytes()
+    if len(data) != 2 * signature.WIDTH // 8:
+        typer.echo("error: a signature file is exactly 64 bytes", err=True)
+        raise typer.Exit(2)
+    ok = signature.verify(bytes_to_rows(data, signature.WIDTH), name)
+    typer.echo("verified" if ok else "does not match this name")
+    raise typer.Exit(0 if ok else 1)
+
+
 @app.command()
 def version() -> None:
     """Print the version."""

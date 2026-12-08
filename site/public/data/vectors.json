@@ -161,6 +161,50 @@
    "zlib_bytes": 2059
   }
  ],
+ "signatures": [
+  {
+   "name": "Ada Lovelace",
+   "rule": 30,
+   "steps": 256,
+   "final_hex": "b8f44b74697f52551ea4644f1a95735e6b9d93f12b5416e52fe573e214c5f72870a214a4677b33fb1e056eccc074ebbb83e359c116f12796d860994b63712869",
+   "pattern_sha256": "a4043c871947413ea0d9a9e17a6539dd0cb7f93068767799a63eacc51437487d"
+  },
+  {
+   "name": "sharkkyyy10",
+   "rule": 30,
+   "steps": 256,
+   "final_hex": "c8286422d049cf2f50d7251bcf7056304ff2d7576c9bff0501a96741b5dec49521c31fdadfea34283bfe59b2f21010afacfa089bb8ffcfc79700e381b067f3d5",
+   "pattern_sha256": "606223216a144a3973bb0ca1e7169ce9e053d3a6173ae9e158e3eb0766b6e038"
+  },
+  {
+   "name": "",
+   "rule": 30,
+   "steps": 256,
+   "final_hex": "4881647544683704ed5bfa1061b231cea068b8997c60e7bd4d7802034dae1d1e8c03d3a040a2e87c5a8e6fb32b7df1408723fbbf4513ebd15a0147288a3c88f2",
+   "pattern_sha256": "a786ccacbdfa51efacdf6fc861059553a8d2debac0109410cca2be4d0157b924"
+  },
+  {
+   "name": "\u00c9milie du Ch\u00e2telet",
+   "rule": 30,
+   "steps": 256,
+   "final_hex": "baaab11fc3b52a7c01ecaf5263cd1f51c38a5b39f5748abe0f8b8025fcb20b9880a7e70704763d1b1e8dfc6d5a6ba6c1c6644a752c8ccf7f4a575f061b9c283d",
+   "pattern_sha256": "3d3216af2d621373d2f710a15f97fab84f87230481d9242f05f23f10961cb7ba"
+  },
+  {
+   "name": "\u6771\u4eac \ud83c\udf38",
+   "rule": 30,
+   "steps": 256,
+   "final_hex": "ef426b127418fad29b4a81d729ce6fe15abfd37d99c880f629410fe00e93254591097dc64d2640ccf7f9e9bec815b6d389292e6ea1c02b70fb5a2b6b284db047",
+   "pattern_sha256": "93cb945b4e00cdbb453defdb7c4c4e5330e3bbd7143017bf499c79238be49387"
+  },
+  {
+   "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "rule": 30,
+   "steps": 256,
+   "final_hex": "85c00a5ec45bed15b5dbe35b540586846fd0e25c3cc79538a2f7b42205689b98915f8863d3361af619edf94c7936b255522fbcaf9430938d8f9c659900230baa",
+   "pattern_sha256": "250840b72a49a761381ecc2431bac9dc49413d436a3c73f65ca8876ab1362816"
+  }
+ ],
  "demo": {
   "rule": 150,
   "width": 192,

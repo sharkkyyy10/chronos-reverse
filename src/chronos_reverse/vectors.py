@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 from typing import Any
 
-from chronos_reverse import feistel, second_order
+from chronos_reverse import feistel, second_order, signature
 from chronos_reverse.bits import rows_to_bytes
 from chronos_reverse.format import expand
 from chronos_reverse.generate import make_program, tiny_seed
@@ -89,12 +90,29 @@ def _search() -> list[dict[str, Any]]:
     return out
 
 
+def _signatures() -> list[dict[str, Any]]:
+    out = []
+    for name in ("Ada Lovelace", "sharkkyyy10", "", "Émilie du Châtelet", "東京 🌸", "x" * 300):
+        rows = signature.pattern(name)
+        out.append(
+            {
+                "name": name,
+                "rule": signature.RULE,
+                "steps": signature.STEPS,
+                "final_hex": rows_to_bytes(rows[-2:]).hex(),
+                "pattern_sha256": hashlib.sha256(rows_to_bytes(rows)).hexdigest(),
+            }
+        )
+    return out
+
+
 def build() -> dict[str, Any]:
     return {
         "version": 1,
         "generated_by": "chronos-reverse vectors --out site/public/data/vectors.json",
         "automata": _automata(),
         "search": _search(),
+        "signatures": _signatures(),
         "demo": {
             **DEMO,
             "seed_hex": rows_to_bytes(tiny_seed("second-order", DEMO["width"], DEMO["seed"])).hex(),

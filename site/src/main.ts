@@ -45,6 +45,10 @@ async function main(): Promise<void> {
   byId("table-root").append(resultsTable(mbb));
   byId("negatives-root").append(negativesTable(details));
   byId("results-summary").textContent = summaryText(mbb, details);
+  if (__MOONSHOT__) {
+    const { initSignature } = await import("./signature-ui");
+    initSignature();
+  }
 }
 
 main().catch((e: unknown) => {

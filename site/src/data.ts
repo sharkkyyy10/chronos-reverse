@@ -68,6 +68,7 @@ export interface VectorsDoc {
     construction: string | null;
     width: number | null;
   }[];
+  signatures: { name: string; rule: number; steps: number; final_hex: string; pattern_sha256: string }[];
   demo: { rule: number; width: number; steps: number; seed: number; seed_hex: string };
 }
 

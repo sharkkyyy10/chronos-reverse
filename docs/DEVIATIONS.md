@@ -62,3 +62,13 @@ Everything below differs from `docs/BUILD_PLAN.md`, with the reason.
   seeded; the claim it demonstrates (nothing found) doesn't depend on the draw.
 - **The figure's demo program** (rule 150, width 192, 158 steps, seed 7) comes from
   `vectors.json`, so it is the same program the Python tests use.
+
+## Moonshot: proof-of-generation signatures (section 4)
+
+- **Flag:** on by default (`MOONSHOT=1` for the site build and the CLI), because its acceptance
+  checks pass: 1,000 random names verify only against their own signature, and the TypeScript
+  patterns are byte-identical to Python's (`vectors.json` holds the final rows and a SHA-256 of
+  each full pattern). `MOONSHOT=0` hides the panel and the `sign`/`verify` commands.
+- **Seed layout:** the plan says "SHA-256 of the name to seed bits"; the seed pair is (zeros,
+  SHA-256 bits) over 256 cells, rule 30, 256 steps. Verification needs the last two rows, the
+  rule and the name.
