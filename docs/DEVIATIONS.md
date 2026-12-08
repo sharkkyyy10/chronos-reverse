@@ -51,3 +51,14 @@ Everything below differs from `docs/BUILD_PLAN.md`, with the reason.
   and the negative controls); the README and site numbers come from it and from `mbb.json`.
 - **Python versions:** results were produced on Python 3.14 locally; CI runs 3.12 as the plan's
   workflow specifies.
+
+## Site (sections 9 and 14)
+
+- **The browser search measures DL with fflate's zlib**, not CPython's. Both are level-9 deflate,
+  but their outputs can differ by a few bytes, so a program found in the browser can differ in
+  size from the CLI's by a few bytes. Verification is byte-exact in both. The browser search
+  matches the Python search on every search vector (`site/tests/search.test.ts`).
+- **"Try random noise" draws fresh noise each click** (`crypto.getRandomValues`), so it isn't
+  seeded; the claim it demonstrates (nothing found) doesn't depend on the draw.
+- **The figure's demo program** (rule 150, width 192, 158 steps, seed 7) comes from
+  `vectors.json`, so it is the same program the Python tests use.

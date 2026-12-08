@@ -41,6 +41,6 @@ test.describe("reduced motion", () => {
 
 test("figure responds to input", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Play" }).click();
-  await expect(page.getByTestId("figure-state")).toHaveText("playing");
+  await page.getByRole("button", { name: "Un-bake" }).click();
+  await expect(page.getByTestId("figure-state")).toContainText(/Un-baking|Back at the seed/);
 });

@@ -27,18 +27,251 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <main id="main" class="page">
-      <header class="hero">
-        <p class="kicker">Meaning Budget Lab</p>
-        <h1>ChronosReverse</h1>
-        <p class="claim">Is this data secretly a tiny program?</p>
-      </header>
-      <section aria-labelledby="fig-h">
-        <h2 id="fig-h">Figure</h2>
-        <button type="button" id="play" class="btn">Play</button>
-        <p id="state" data-testid="figure-state" aria-live="polite">idle</p>
+    <header class="masthead">
+      <p class="kicker">Meaning Budget Lab</p>
+      <h1>ChronosReverse</h1>
+      <p class="claim">
+        Some data that looks dense is really a tiny program: a reversible rule and a seed a few dozen
+        bytes long. Run the rule backwards and the seed comes back. Most data isn't like that, and this
+        page shows both cases.
+      </p>
+    </header>
+    <main id="main">
+      <section id="figure" class="figure-section" aria-labelledby="figure-title">
+        <h2 id="figure-title">Un-baking the cake</h2>
+        <p class="lede">
+          Rule 150 in Fredkin's second-order form, <code>x[t+1] = f(x[t]) ⊕ x[t−1]</code>, grows a
+          two-row seed into the pattern below, one row per step. The same equation solved for
+          <code>x[t−1]</code> runs it backwards. The meter shows the description length of the current
+          state: its size after zlib, the way the program file stores a seed.
+        </p>
+        <div class="figure-grid">
+          <canvas id="fig-canvas" class="ca-canvas" role="img" aria-label="Space-time diagram: one row of cells per step, time running downwards"></canvas>
+          <div class="figure-side">
+            <fieldset class="controls">
+              <legend class="visually-hidden">Figure controls</legend>
+              <button type="button" class="btn" id="fig-bake">Bake</button>
+              <button type="button" class="btn btn-accent" id="fig-unbake">Un-bake</button>
+              <button type="button" class="btn" id="fig-noise">Try random noise</button>
+            </fieldset>
+            <div class="dl-meter">
+              <span class="dl-label" id="dl-label">Description length of the current state</span>
+              <div class="dl-track" aria-hidden="true"><div class="dl-bar" id="dl-bar"></div></div>
+              <meter id="dl-meter" class="visually-hidden" aria-labelledby="dl-label" min="0" max="64" value="0"></meter>
+              <output id="dl-readout" class="dl-readout" for="fig-canvas">0 bytes</output>
+            </div>
+            <p id="fig-status" class="fig-status" data-testid="figure-state" aria-live="polite">Loading…</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="try" aria-labelledby="try-title">
+        <h2 id="try-title">Try your own file</h2>
+        <p>
+          The search runs in your browser, in a Web Worker. Your file never leaves your device. Inputs up
+          to 64 kB.
+        </p>
+        <label class="file-pick">
+          <span>Choose a file</span>
+          <input type="file" id="file-input" />
+        </label>
+        <div id="file-result" class="file-result" data-testid="file-result" aria-live="polite"></div>
+      </section>
+
+      <section id="abstract" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>
+          Lossless compression can't beat entropy, and no method shortens random data. ChronosReverse
+          asks a narrower question: was this data produced by a simple reversible cellular automaton? If
+          so, it recovers the rule, the step count and the seed, and the stored form is that program,
+          a few dozen bytes for any amount of output. The rule is read directly from the data, since in
+          a second-order automaton every row exposes the rule's outputs. The search then runs backwards
+          to the state of minimum description length and checks that the program regenerates the input
+          byte for byte. On data from rules inside the search space this recovers every case we tried.
+          On text, images, audio and noise it reports, correctly, that it found nothing.
+        </p>
+      </section>
+
+      <section id="method" aria-labelledby="method-title">
+        <h2 id="method-title">Method</h2>
+        <figure class="diagram">
+          <svg viewBox="0 0 760 170" role="img" aria-labelledby="diagram-title">
+            <title id="diagram-title">Pipeline: data read as rows, rule tables read from the rows, backward run to the minimum description length, verification, program</title>
+            <g class="dg-box">
+              <rect x="4" y="50" width="120" height="64" rx="6" />
+              <rect x="156" y="50" width="130" height="64" rx="6" />
+              <rect x="318" y="50" width="140" height="64" rx="6" class="accent" />
+              <rect x="490" y="50" width="120" height="64" rx="6" />
+              <rect x="642" y="50" width="114" height="64" rx="6" />
+            </g>
+            <g class="dg-text">
+              <text x="64" y="78">Bytes</text><text x="64" y="98" class="small">rows of width N</text>
+              <text x="221" y="78">Read the rule</text><text x="221" y="98" class="small">from x[t+1] ⊕ x[t−1]</text>
+              <text x="388" y="78">Run backwards</text><text x="388" y="98" class="small">track minimum DL</text>
+              <text x="550" y="78">Verify</text><text x="550" y="98" class="small">regenerate exactly</text>
+              <text x="699" y="78">.crev</text><text x="699" y="98" class="small">≈ 50 bytes</text>
+            </g>
+            <g class="dg-arrow">
+              <path d="M124 82h28M286 82h28M458 82h28M610 82h28" />
+            </g>
+            <text x="221" y="34" class="small dg-note">one contradiction rejects a width</text>
+            <text x="550" y="146" class="small dg-note">found only if size &lt; zlib(data) − 32 bytes</text>
+          </svg>
+        </figure>
+        <ol>
+          <li>
+            <strong>Rows.</strong> The input is read as rows of N cells, for every N between 32 and 4,096
+            that divides its length in bits.
+          </li>
+          <li>
+            <strong>Read the rule.</strong> In the second-order construction every interior row gives
+            <code>f(x[t]) = x[t+1] ⊕ x[t−1]</code>, so the rule's output for each neighbourhood can be read
+            straight off the data. A neighbourhood seen with both outputs proves that no rule of that
+            radius explains the data. This covers all 256 elementary rules and all 2<sup>32</sup>
+            radius-2 rules without trying them one by one. The Feistel form, <code>(L, R) → (R, L ⊕
+            F(R))</code>, exposes F the same way, with one table per phase of a rule schedule.
+          </li>
+          <li>
+            <strong>Run backwards.</strong> Entries for neighbourhoods that never occur are free. Their
+            completions are ranked by how fast the description length falls on a short backward run, and
+            the best 16 run back up to 8,192 steps from the last row. The state with the smallest zlib
+            size becomes the seed.
+          </li>
+          <li>
+            <strong>Verify and decide.</strong> The program (construction, rule, width, steps, seed and a
+            CRC32) must regenerate the input byte for byte, and must be at least 32 bytes smaller than
+            zlib's output. Otherwise the answer is “no short generator found within the search space”, with
+            the space spelled out. The tool never says “random”.
+          </li>
+        </ol>
+      </section>
+
+      <section id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <p id="results-summary" class="summary">Loading measured results…</p>
+        <figure class="chart-figure">
+          <div id="chart-root"></div>
+          <figcaption>
+            Share of generated cases reproduced exactly from at most this many bytes. ChronosReverse
+            stores a program; the baselines store the compressed file. Vertical bars are 95% bootstrap
+            intervals. Source: <code>results/mbb.json</code>, from
+            <code>chronos-reverse bench --full</code>.
+          </figcaption>
+        </figure>
+        <div class="table-wrap" id="table-root"></div>
+        <h3>Inputs that are not generated by a rule in the search space</h3>
+        <p>
+          These must all come back “not found”. Source: <code>results/bench_details.json</code>.
+        </p>
+        <div class="table-wrap" id="negatives-root"></div>
+      </section>
+
+      <section id="prior-art" aria-labelledby="prior-title">
+        <h2 id="prior-title">Prior art and what's different</h2>
+        <p>
+          <strong>Novelty: none claimed.</strong> This is a careful reproduction and benchmark study of
+          known ideas: the value is in the clean implementation, the measurements and the comparison.
+        </p>
+        <ul>
+          <li>
+            Reversible cellular automata: Fredkin's
+            <a href="https://en.wikipedia.org/wiki/Second-order_cellular_automaton">second-order construction</a>
+            and Toffoli and Margolus's
+            <a href="https://en.wikipedia.org/wiki/Block_cellular_automaton">block (Margolus) automata</a>;
+            see also <a href="https://en.wikipedia.org/wiki/Reversible_cellular_automaton">reversible cellular automata</a>
+            and the <a href="https://en.wikipedia.org/wiki/Feistel_cipher">Feistel network</a>.
+          </li>
+          <li>
+            <a href="https://en.wikipedia.org/wiki/Minimum_description_length">Minimum description length</a>
+            and estimates of <a href="https://en.wikipedia.org/wiki/Kolmogorov_complexity">Kolmogorov complexity</a>.
+          </li>
+          <li>
+            Statistical randomness test suites:
+            <a href="https://csrc.nist.gov/projects/random-bit-generation/documentation-and-software">NIST STS</a>
+            and <a href="https://simul.iro.umontreal.ca/testu01/tu01.html">TestU01</a>.
+          </li>
+          <li>
+            The <a href="https://en.wikipedia.org/wiki/Demoscene">demoscene</a> and
+            <a href="https://en.wikipedia.org/wiki/Procedural_generation">procedural generation</a>
+            practice of shipping seeds instead of assets.
+          </li>
+        </ul>
+        <p>
+          What this implementation does in its own way: it reads rule tables from the data instead of
+          enumerating rules, it publishes the cases where it fails, and every number on this page comes
+          from a committed result file.
+        </p>
+      </section>
+
+      <section id="limits" aria-labelledby="limits-title">
+        <h2 id="limits-title">Honest limits</h2>
+        <h3 id="why-not">Why this cannot compress your files</h3>
+        <p>
+          Almost every file has no short description: there are 2<sup>8n</sup> files of n bytes, but fewer
+          than 2<sup>8k</sup> programs shorter than k bytes, so only a vanishing share of files can be
+          generated by a short program. That counting argument holds for any method. Kolmogorov
+          complexity can't even be computed, so no tool can tell you that a short program doesn't exist.
+          ChronosReverse checks one small, well-defined family of programs, and says “not found”
+          everywhere else.
+        </p>
+        <ul>
+          <li>
+            <strong>The search space is small.</strong> Second-order and Feistel automata, radius 1 or 2,
+            schedules of period up to 8, row widths that divide the input, at most 8,192 backward steps.
+            Wolfram's classic first-order rule 30 is a tiny program, yet it lies outside this space and
+            is reported as not found (see the results).
+          </li>
+          <li>
+            <strong>Recovery is exact or nothing.</strong> Flip one bit of a generated file and the rule
+            no longer explains it.
+          </li>
+          <li>
+            <strong>The found program isn't always the generator.</strong> Any program that regenerates
+            the data counts. Sometimes it's a different state or schedule. In every benchmark case it was no
+            longer than the program that produced the data.
+          </li>
+          <li>
+            <strong>zlib is the yardstick.</strong> Description lengths are zlib sizes, a practical upper
+            bound, not the true complexity.
+          </li>
+        </ul>
+      </section>
+
+      <section id="reproduce" aria-labelledby="reproduce-title">
+        <h2 id="reproduce-title">Reproduce</h2>
+        <pre><code>git clone https://github.com/sharkkyyy10/chronos-reverse
+cd chronos-reverse
+bash scripts/setup.sh
+.venv/bin/chronos-reverse generate --rule 30 --construction second-order --width 256 --steps 4096 --seed-random 7 --out data.bin
+.venv/bin/chronos-reverse find data.bin --jobs 8 --out found.crev
+.venv/bin/chronos-reverse expand found.crev --out restored.bin &amp;&amp; cmp data.bin restored.bin
+.venv/bin/chronos-reverse bench --full --out results/mbb.json
+bash scripts/check.sh</code></pre>
+      </section>
+
+      <section id="privacy" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Privacy</h2>
+        <p>
+          This site makes no requests to third parties and sets no cookies. Files you try are searched
+          inside your browser and never uploaded.
+        </p>
+      </section>
+
+      <section id="cite" aria-labelledby="cite-title">
+        <h2 id="cite-title">Cite</h2>
+        <pre><code>sharkkyyy10 (2026). ChronosReverse: is this data secretly a tiny program? Version 0.1.0.
+https://github.com/sharkkyyy10/chronos-reverse (see CITATION.cff)</code></pre>
       </section>
     </main>
+    <footer class="footer">
+      <p>
+        Part of the Meaning Budget programme ·
+        <a href="https://github.com/sharkkyyy10/graphdiet">GraphDiet</a> ·
+        <a href="https://github.com/sharkkyyy10/holographic-eigen-lattice">Holographic Eigen-Lattice</a> ·
+        <a href="https://github.com/sharkkyyy10/neuro-symbolic-origami">Neuro-Symbolic Origami</a> ·
+        <a href="https://github.com/sharkkyyy10/chronos-reverse">source (MIT)</a>
+      </p>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

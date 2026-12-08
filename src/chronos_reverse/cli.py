@@ -149,6 +149,18 @@ def bench(
 
 
 @app.command()
+def vectors(
+    out: Path = typer.Option(Path("site/public/data/vectors.json"), "--out", help="Output JSON file."),
+) -> None:
+    """Write shared test vectors for the TypeScript port."""
+    from chronos_reverse.vectors import build
+
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(build(), indent=1) + "\n")
+    typer.echo(f"wrote {out}")
+
+
+@app.command()
 def version() -> None:
     """Print the version."""
     from chronos_reverse import __version__
