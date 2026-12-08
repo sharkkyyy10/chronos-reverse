@@ -7,3 +7,13 @@ sets the limit. ChronosReverse asks a narrower question: **was this data generat
 reversible rule?** If so, it recovers the rule, the step count and the seed.
 
 Work in progress. See [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md).
+
+## Why this cannot compress your files
+
+There are 2^(8n) files of n bytes but fewer than 2^(8k) programs shorter than k bytes, so only a
+vanishing share of files has a short description, whatever the method. Kolmogorov complexity is
+uncomputable, so no tool can prove a short program doesn't exist. ChronosReverse checks one small,
+explicit family of programs (second-order and Feistel cellular automata, radius 1 or 2) and
+answers "no short generator found within the search space" for everything outside it. It never
+calls data "random". Text, images, audio and noise all come back "not found", and that's the
+correct answer.
