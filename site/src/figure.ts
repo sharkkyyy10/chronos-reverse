@@ -93,7 +93,7 @@ export class UnbakeFigure {
 
   unbake(): void {
     this.stop();
-    if (this.mode !== "demo" || this.shown < 2) this.showBaked();
+    if (this.mode !== "demo" || this.shown <= 2) this.showBaked();
     let a = this.rows[this.shown - 2] as Row;
     let b = this.rows[this.shown - 1] as Row;
     this.setStatus("unbaking", "Un-baking: running the inverse rule x[t−1] = f(x[t]) ⊕ x[t+1]…");
@@ -123,13 +123,26 @@ export class UnbakeFigure {
   noise(): void {
     this.stop();
     this.mode = "noise";
-    const bytes = new Uint8Array(rowsToBytes(this.rows).length);
-    crypto.getRandomValues(bytes);
-    this.rows = bytesToRows(bytes, this.demo.width);
-    this.shown = this.rows.length;
-    const result = find(bytes, { maxSteps: 1024 });
-    let cursor = this.rows.length;
+    const n = this.rows.length;
+    const cells = new Uint8Array(n * this.demo.width);
+    for (let off = 0; off < cells.length; off += 65536)
+      crypto.getRandomValues(cells.subarray(off, off + 65536));
+    this.rows = Array.from({ length: n }, (_, r) =>
+      cells.subarray(r * this.demo.width, (r + 1) * this.demo.width).map((v) => v & 1),
+    );
+    this.shown = n;
+    this.draw();
     this.setStatus("searching", "Searching noise for a generator…");
+    // let the status paint before the (short) synchronous search
+    this.timer = requestAnimationFrame(() => {
+      this.timer = 0;
+      const result = find(rowsToBytes(this.rows), { maxSteps: 1024 });
+      this.sweepNoise(result.message, result.searchSpace);
+    });
+  }
+
+  private sweepNoise(message: string, searchSpace: string): void {
+    let cursor = this.rows.length;
     this.animate(
       () => {
         cursor = Math.max(2, cursor - 2);
@@ -141,7 +154,7 @@ export class UnbakeFigure {
         this.highlight = -1;
         this.setStatus(
           "noise",
-          `${capitalise(result.message)}. The meter stayed flat: no state along the way was simpler than the noise itself. Searched ${result.searchSpace}.`,
+          `${capitalise(message)}. The meter stayed flat: no state along the way was simpler than the noise itself. Searched ${searchSpace}.`,
         );
       },
     );

@@ -61,6 +61,7 @@ export function trajectory(seed: [Row, Row], rule: number, radius: number, steps
 
 /** One Feistel round on a row holding L (first half) and R (second half). */
 export function feistelRound(row: Row, rule: number, radius: number, forward: boolean): Row {
+  if (row.length % 2) throw new Error("Feistel rows need an even width");
   const h = row.length / 2;
   const l = row.subarray(0, h);
   const r = row.subarray(h);
@@ -78,6 +79,7 @@ export function feistelRound(row: Row, rule: number, radius: number, forward: bo
 /** The seed row followed by the state after each of `rounds` rounds; round t uses schedule[t % p]. */
 export function feistelTrajectory(seed: Row, schedule: number[], radius: number, rounds: number): Row[] {
   if (seed.length % 2) throw new Error("Feistel rows need an even width");
+  if (schedule.length === 0) throw new Error("the rule schedule is empty");
   const rows: Row[] = [seed];
   let row = seed;
   for (let t = 0; t < rounds; t++) {
@@ -119,6 +121,7 @@ export function toHex(bytes: Uint8Array): string {
 }
 
 export function fromHex(hex: string): Uint8Array {
+  if (hex.length % 2 || /[^0-9a-f]/i.test(hex)) throw new Error("invalid hex string");
   const out = new Uint8Array(hex.length / 2);
   for (let i = 0; i < out.length; i++) out[i] = Number.parseInt(hex.slice(2 * i, 2 * i + 2), 16);
   return out;

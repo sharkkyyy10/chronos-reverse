@@ -56,8 +56,9 @@ export function paretoChart(doc: MbbDoc): SVGSVGElement {
   const H = 440;
   const m = { l: 64, r: 16, t: 16, b: 56 };
   const all = doc.runs.flatMap((r) => r.points);
-  const lo = Math.floor(Math.log10(Math.min(...all.map((p) => p.budget))));
-  const hi = Math.ceil(Math.log10(Math.max(...all.map((p) => p.budget))));
+  const budgets = all.length ? all.map((p) => p.budget) : [1, 10];
+  const lo = Math.floor(Math.log10(Math.min(...budgets)));
+  const hi = Math.max(lo + 1, Math.ceil(Math.log10(Math.max(...budgets))));
   const x = (b: number) => m.l + ((Math.log10(b) - lo) / (hi - lo)) * (W - m.l - m.r);
   const y = (q: number) => H - m.b - q * (H - m.t - m.b);
   const root = svg("svg", {
@@ -166,14 +167,14 @@ export function resultsTable(doc: MbbDoc): HTMLTableElement {
   }
   const body = t.createTBody();
   const budgets = doc.runs[0]?.points.map((p) => p.budget) ?? [];
-  budgets.forEach((b, i) => {
+  budgets.forEach((b) => {
     const r = body.insertRow();
     const th = document.createElement("th");
     th.scope = "row";
     th.textContent = b.toLocaleString("en");
     r.append(th);
     for (const run of doc.runs) {
-      const p = run.points[i];
+      const p = run.points.find((pt) => pt.budget === b);
       r.insertCell().textContent = p
         ? `${p.quality.toFixed(3)} (${p.ci_low.toFixed(2)}–${p.ci_high.toFixed(2)})`
         : "–";
