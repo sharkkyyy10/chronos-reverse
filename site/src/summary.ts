@@ -20,7 +20,7 @@ export function summaryText(mbb: MbbDoc, d: DetailsDoc): string {
     `${zlibClause}. Of the ${nOut} cases from simple rules outside the ` +
     `search space, ${okOut} were recovered. False claims on the ${d.negatives.length} negative controls: ` +
     `${d.false_claims_on_negatives}. A search took a median of ${d.median_seconds_per_find.toFixed(1)} s ` +
-    `(at most ${d.max_seconds_per_find.toFixed(1)} s) on one CPU core.`
+    `(at most ${d.max_seconds_per_find.toFixed(1)} s) in one process.`
   );
 }
 

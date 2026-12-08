@@ -42,9 +42,19 @@
   "median_zlib_bytes": 14260.0,
   "median_lzma_bytes": 13276.0,
   "programs_not_larger_than_truth": 144,
+  "programs_strictly_shorter_than_truth": 19,
+  "in_space_cases_with_burn_in": 74,
   "same_construction_width_and_rule_as_generator": 142,
-  "median_seconds_per_find": 1.6504835975010792,
-  "max_seconds_per_find": 2.0115527419984573,
+  "median_seconds_per_find": 1.6097153435002838,
+  "max_seconds_per_find": 1.9174637729993265,
+  "bench_total_seconds": 31.9,
+  "worker_processes": 8,
+  "logical_cpus": 16,
+  "each_find_runs_in_one_process": true,
+  "throughput": {
+    "single_rule_cell_updates_per_s": 28153942,
+    "batch_256_rules_cell_updates_per_s": 2762988305
+  },
   "negatives": [
     {
       "input": "random bytes (1024 B)",
@@ -57,7 +67,7 @@
       "program_to_zlib_ratio": null,
       "widths_tried": 8,
       "tasks": 32,
-      "seconds": 0.002
+      "seconds": 0.001
     },
     {
       "input": "random bytes (4096 B)",
@@ -83,7 +93,7 @@
       "program_to_zlib_ratio": null,
       "widths_tried": 8,
       "tasks": 32,
-      "seconds": 0.013
+      "seconds": 0.014
     },
     {
       "input": "random bytes (65536 B)",
@@ -109,7 +119,7 @@
       "program_to_zlib_ratio": null,
       "widths_tried": 8,
       "tasks": 32,
-      "seconds": 0.024
+      "seconds": 0.023
     },
     {
       "input": "public-domain.txt",
@@ -135,7 +145,7 @@
       "program_to_zlib_ratio": null,
       "widths_tried": 0,
       "tasks": 0,
-      "seconds": 0.002
+      "seconds": 0.003
     },
     {
       "input": "synthetic.wav",
@@ -161,7 +171,7 @@
       "program_to_zlib_ratio": null,
       "widths_tried": 47,
       "tasks": 188,
-      "seconds": 0.067
+      "seconds": 0.069
     }
   ],
   "false_claims_on_negatives": 0,
@@ -187,7 +197,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.5146274149992678,
+      "seconds": 1.4648377809971862,
       "zlib_bytes": 8219,
       "bz2_bytes": 8663,
       "lzma_bytes": 8268
@@ -213,7 +223,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.5652917189981963,
+      "seconds": 1.5560501239997393,
       "zlib_bytes": 5819,
       "bz2_bytes": 6327,
       "lzma_bytes": 5868
@@ -239,7 +249,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.5757629809995706,
+      "seconds": 1.5873460399998294,
       "zlib_bytes": 15959,
       "bz2_bytes": 16443,
       "lzma_bytes": 16020
@@ -265,7 +275,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 299,
-      "seconds": 1.6985137520023272,
+      "seconds": 1.6342403269991337,
       "zlib_bytes": 11627,
       "bz2_bytes": 12101,
       "lzma_bytes": 11676
@@ -291,7 +301,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.6430013550016156,
+      "seconds": 1.5772164699992572,
       "zlib_bytes": 29872,
       "bz2_bytes": 30432,
       "lzma_bytes": 29816
@@ -317,7 +327,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 299,
-      "seconds": 1.8032229039999947,
+      "seconds": 1.6912866780003242,
       "zlib_bytes": 23248,
       "bz2_bytes": 23708,
       "lzma_bytes": 23292
@@ -343,7 +353,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.7038405060011428,
+      "seconds": 1.6864314359991113,
       "zlib_bytes": 51746,
       "bz2_bytes": 52405,
       "lzma_bytes": 51644
@@ -369,7 +379,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.8252103209997586,
+      "seconds": 1.7409725449979305,
       "zlib_bytes": 44273,
       "bz2_bytes": 44890,
       "lzma_bytes": 44720
@@ -395,7 +405,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.9518600960000185,
+      "seconds": 1.8107560179996653,
       "zlib_bytes": 70816,
       "bz2_bytes": 71004,
       "lzma_bytes": 69432
@@ -421,7 +431,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 2.0115527419984573,
+      "seconds": 1.9160372619990085,
       "zlib_bytes": 63376,
       "bz2_bytes": 63828,
       "lzma_bytes": 63148
@@ -447,7 +457,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.5515653600014048,
+      "seconds": 1.471354060999147,
       "zlib_bytes": 8219,
       "bz2_bytes": 8675,
       "lzma_bytes": 8268
@@ -473,7 +483,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.6142951209985767,
+      "seconds": 1.563781601998926,
       "zlib_bytes": 5819,
       "bz2_bytes": 6339,
       "lzma_bytes": 5868
@@ -499,7 +509,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.6721642859993153,
+      "seconds": 1.5291322880002554,
       "zlib_bytes": 16113,
       "bz2_bytes": 16608,
       "lzma_bytes": 16220
@@ -525,7 +535,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.6767408899977454,
+      "seconds": 1.6377803530012898,
       "zlib_bytes": 11627,
       "bz2_bytes": 12087,
       "lzma_bytes": 11676
@@ -551,7 +561,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.6333624879989657,
+      "seconds": 1.5672456829997827,
       "zlib_bytes": 30729,
       "bz2_bytes": 31452,
       "lzma_bytes": 30820
@@ -577,7 +587,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.7301104699981806,
+      "seconds": 1.6315322510017722,
       "zlib_bytes": 23248,
       "bz2_bytes": 23699,
       "lzma_bytes": 23292
@@ -603,7 +613,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.6800581400020747,
+      "seconds": 1.6869511869990674,
       "zlib_bytes": 55316,
       "bz2_bytes": 56669,
       "lzma_bytes": 55396
@@ -629,7 +639,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.7478215789997193,
+      "seconds": 1.7648570269993797,
       "zlib_bytes": 46389,
       "bz2_bytes": 46992,
       "lzma_bytes": 46524
@@ -655,7 +665,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.8436905160015158,
+      "seconds": 1.8355823759993655,
       "zlib_bytes": 86152,
       "bz2_bytes": 89006,
       "lzma_bytes": 84792
@@ -681,7 +691,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.9282343459999538,
+      "seconds": 1.9174637729993265,
       "zlib_bytes": 76713,
       "bz2_bytes": 79415,
       "lzma_bytes": 76560
@@ -707,7 +717,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 32,
-      "seconds": 1.5105033759973594,
+      "seconds": 1.4530638409996754,
       "zlib_bytes": 406,
       "bz2_bytes": 619,
       "lzma_bytes": 360
@@ -733,7 +743,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 11,
-      "seconds": 1.455869363999227,
+      "seconds": 1.4530572650000977,
       "zlib_bytes": 398,
       "bz2_bytes": 655,
       "lzma_bytes": 360
@@ -759,7 +769,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 64,
-      "seconds": 1.590123518002656,
+      "seconds": 1.5237409660003323,
       "zlib_bytes": 687,
       "bz2_bytes": 1084,
       "lzma_bytes": 424
@@ -785,7 +795,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 108,
-      "seconds": 1.5666799300015555,
+      "seconds": 1.5669592169979296,
       "zlib_bytes": 671,
       "bz2_bytes": 755,
       "lzma_bytes": 368
@@ -811,7 +821,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 128,
-      "seconds": 1.7044952129981539,
+      "seconds": 1.5628445350012043,
       "zlib_bytes": 1300,
       "bz2_bytes": 1585,
       "lzma_bytes": 452
@@ -837,7 +847,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 172,
-      "seconds": 1.6362048539995158,
+      "seconds": 1.565904970997508,
       "zlib_bytes": 1284,
       "bz2_bytes": 1369,
       "lzma_bytes": 528
@@ -863,7 +873,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 256,
-      "seconds": 1.7215101959991443,
+      "seconds": 1.6076606579990766,
       "zlib_bytes": 4663,
       "bz2_bytes": 2223,
       "lzma_bytes": 676
@@ -889,7 +899,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 44,
-      "seconds": 1.625300570998661,
+      "seconds": 1.5278321750010946,
       "zlib_bytes": 3261,
       "bz2_bytes": 1898,
       "lzma_bytes": 688
@@ -915,7 +925,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 512,
-      "seconds": 1.8274306429993885,
+      "seconds": 1.7633322669971676,
       "zlib_bytes": 4695,
       "bz2_bytes": 2634,
       "lzma_bytes": 1288
@@ -941,7 +951,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 812,
-      "seconds": 1.90913618400009,
+      "seconds": 1.8783599220005271,
       "zlib_bytes": 3325,
       "bz2_bytes": 2170,
       "lzma_bytes": 960
@@ -967,7 +977,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.480184713997005,
+      "seconds": 1.4630484430017532,
       "zlib_bytes": 819,
       "bz2_bytes": 1511,
       "lzma_bytes": 796
@@ -993,7 +1003,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 12,
-      "seconds": 1.4889900400012266,
+      "seconds": 1.4623089900014747,
       "zlib_bytes": 816,
       "bz2_bytes": 1411,
       "lzma_bytes": 800
@@ -1019,7 +1029,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.53684728799999,
+      "seconds": 1.5596767110000656,
       "zlib_bytes": 2182,
       "bz2_bytes": 3316,
       "lzma_bytes": 1820
@@ -1045,7 +1055,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 108,
-      "seconds": 1.527931755001191,
+      "seconds": 1.5519406909988902,
       "zlib_bytes": 2120,
       "bz2_bytes": 2952,
       "lzma_bytes": 1800
@@ -1071,7 +1081,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.539469529001508,
+      "seconds": 1.5393392590012809,
       "zlib_bytes": 4997,
       "bz2_bytes": 5982,
       "lzma_bytes": 3668
@@ -1097,7 +1107,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 297,
-      "seconds": 1.6389634959996329,
+      "seconds": 1.5830597909989592,
       "zlib_bytes": 4659,
       "bz2_bytes": 5094,
       "lzma_bytes": 3572
@@ -1123,7 +1133,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.6009201140004734,
+      "seconds": 1.5861443819994747,
       "zlib_bytes": 13434,
       "bz2_bytes": 9989,
       "lzma_bytes": 7308
@@ -1149,7 +1159,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.673721598002885,
+      "seconds": 1.6542640789994039,
       "zlib_bytes": 10656,
       "bz2_bytes": 9490,
       "lzma_bytes": 7564
@@ -1175,7 +1185,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.6315248999999312,
+      "seconds": 1.641197615001147,
       "zlib_bytes": 21093,
       "bz2_bytes": 14567,
       "lzma_bytes": 11540
@@ -1201,7 +1211,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.7246148080012063,
+      "seconds": 1.714619138998387,
       "zlib_bytes": 16758,
       "bz2_bytes": 12820,
       "lzma_bytes": 10064
@@ -1227,7 +1237,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.5025426089996472,
+      "seconds": 1.4581940669995674,
       "zlib_bytes": 8162,
       "bz2_bytes": 8652,
       "lzma_bytes": 8232
@@ -1253,7 +1263,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 298,
-      "seconds": 1.551584095999715,
+      "seconds": 1.529773087000649,
       "zlib_bytes": 5819,
       "bz2_bytes": 6324,
       "lzma_bytes": 5868
@@ -1279,7 +1289,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.566188703996886,
+      "seconds": 1.5139846589991066,
       "zlib_bytes": 15708,
       "bz2_bytes": 16289,
       "lzma_bytes": 15756
@@ -1305,7 +1315,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 299,
-      "seconds": 1.6714886679983465,
+      "seconds": 1.5971870649991615,
       "zlib_bytes": 11627,
       "bz2_bytes": 12096,
       "lzma_bytes": 11676
@@ -1331,7 +1341,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.5542834030020458,
+      "seconds": 1.5803304559995013,
       "zlib_bytes": 28452,
       "bz2_bytes": 29575,
       "lzma_bytes": 28264
@@ -1357,7 +1367,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.6498840080021182,
+      "seconds": 1.6161196289976942,
       "zlib_bytes": 23248,
       "bz2_bytes": 23710,
       "lzma_bytes": 23292
@@ -1383,7 +1393,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.6862560519984982,
+      "seconds": 1.654684079996514,
       "zlib_bytes": 43841,
       "bz2_bytes": 46402,
       "lzma_bytes": 42760
@@ -1409,7 +1419,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.7393944470022689,
+      "seconds": 1.7465755589983019,
       "zlib_bytes": 39517,
       "bz2_bytes": 41676,
       "lzma_bytes": 39104
@@ -1435,7 +1445,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.8693913019997126,
+      "seconds": 1.8190425350003352,
       "zlib_bytes": 49310,
       "bz2_bytes": 52205,
       "lzma_bytes": 46260
@@ -1461,7 +1471,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 299,
-      "seconds": 1.9046881220019714,
+      "seconds": 1.8931773549993522,
       "zlib_bytes": 41446,
       "bz2_bytes": 44827,
       "lzma_bytes": 38792
@@ -1487,7 +1497,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.5136553219999769,
+      "seconds": 1.4640120920012123,
       "zlib_bytes": 759,
       "bz2_bytes": 1369,
       "lzma_bytes": 712
@@ -1513,7 +1523,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 12,
-      "seconds": 1.4887207229985506,
+      "seconds": 1.4576565729985305,
       "zlib_bytes": 740,
       "bz2_bytes": 1231,
       "lzma_bytes": 688
@@ -1539,7 +1549,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.5612069239978155,
+      "seconds": 1.5456791700016765,
       "zlib_bytes": 1810,
       "bz2_bytes": 2692,
       "lzma_bytes": 1476
@@ -1565,7 +1575,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 11,
-      "seconds": 1.5649755929989624,
+      "seconds": 1.5054253460002656,
       "zlib_bytes": 1783,
       "bz2_bytes": 2412,
       "lzma_bytes": 1424
@@ -1591,7 +1601,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.543198929997743,
+      "seconds": 1.5438465609986451,
       "zlib_bytes": 3947,
       "bz2_bytes": 4603,
       "lzma_bytes": 2464
@@ -1617,7 +1627,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 299,
-      "seconds": 1.6732160499996098,
+      "seconds": 1.6316232799981663,
       "zlib_bytes": 3669,
       "bz2_bytes": 4011,
       "lzma_bytes": 2332
@@ -1643,7 +1653,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.6026294859984773,
+      "seconds": 1.5787635180022335,
       "zlib_bytes": 10553,
       "bz2_bytes": 7364,
       "lzma_bytes": 4372
@@ -1669,7 +1679,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.6654581840011815,
+      "seconds": 1.6606511669997417,
       "zlib_bytes": 8370,
       "bz2_bytes": 6537,
       "lzma_bytes": 4264
@@ -1695,7 +1705,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.677666848001536,
+      "seconds": 1.6550017340014165,
       "zlib_bytes": 16197,
       "bz2_bytes": 10023,
       "lzma_bytes": 7552
@@ -1721,7 +1731,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.7440100839994557,
+      "seconds": 1.7203823820018442,
       "zlib_bytes": 13745,
       "bz2_bytes": 8668,
       "lzma_bytes": 6636
@@ -1747,7 +1757,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.458565681001346,
+      "seconds": 1.4682686000014655,
       "zlib_bytes": 8166,
       "bz2_bytes": 8659,
       "lzma_bytes": 8244
@@ -1773,7 +1783,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.5733311869989848,
+      "seconds": 1.554737117003242,
       "zlib_bytes": 5819,
       "bz2_bytes": 6363,
       "lzma_bytes": 5868
@@ -1799,7 +1809,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.5951739699994505,
+      "seconds": 1.5866215210007795,
       "zlib_bytes": 15594,
       "bz2_bytes": 16141,
       "lzma_bytes": 15496
@@ -1825,7 +1835,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 294,
-      "seconds": 1.6896530980011448,
+      "seconds": 1.6384812559990678,
       "zlib_bytes": 11627,
       "bz2_bytes": 12101,
       "lzma_bytes": 11676
@@ -1851,7 +1861,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.668847804001416,
+      "seconds": 1.5559659780010406,
       "zlib_bytes": 26536,
       "bz2_bytes": 27405,
       "lzma_bytes": 25388
@@ -1877,7 +1887,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 298,
-      "seconds": 1.7497616549990198,
+      "seconds": 1.6571749620015908,
       "zlib_bytes": 23248,
       "bz2_bytes": 23700,
       "lzma_bytes": 23292
@@ -1903,7 +1913,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.755031037999288,
+      "seconds": 1.6715389829987544,
       "zlib_bytes": 28742,
       "bz2_bytes": 30391,
       "lzma_bytes": 24384
@@ -1929,7 +1939,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.801879431000998,
+      "seconds": 1.7165073639989714,
       "zlib_bytes": 40258,
       "bz2_bytes": 41244,
       "lzma_bytes": 39252
@@ -1955,7 +1965,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.8709771430003457,
+      "seconds": 1.8111596240014478,
       "zlib_bytes": 46993,
       "bz2_bytes": 46507,
       "lzma_bytes": 41904
@@ -1981,7 +1991,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.9645243129998562,
+      "seconds": 1.8876773240008333,
       "zlib_bytes": 25807,
       "bz2_bytes": 26233,
       "lzma_bytes": 21316
@@ -2007,7 +2017,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.5174183899980562,
+      "seconds": 1.4469634010019945,
       "zlib_bytes": 8219,
       "bz2_bytes": 8717,
       "lzma_bytes": 8268
@@ -2033,7 +2043,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.5534213989994896,
+      "seconds": 1.5253194800025085,
       "zlib_bytes": 5819,
       "bz2_bytes": 6308,
       "lzma_bytes": 5868
@@ -2059,7 +2069,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.5499445620007464,
+      "seconds": 1.5131492149994301,
       "zlib_bytes": 16049,
       "bz2_bytes": 16514,
       "lzma_bytes": 16180
@@ -2085,7 +2095,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.6117044640013773,
+      "seconds": 1.5708136880020902,
       "zlib_bytes": 11627,
       "bz2_bytes": 12082,
       "lzma_bytes": 11676
@@ -2111,7 +2121,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.5675540720003482,
+      "seconds": 1.519231057001889,
       "zlib_bytes": 30552,
       "bz2_bytes": 31053,
       "lzma_bytes": 30692
@@ -2137,7 +2147,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.664631218998693,
+      "seconds": 1.581991155999276,
       "zlib_bytes": 23248,
       "bz2_bytes": 23704,
       "lzma_bytes": 23292
@@ -2163,7 +2173,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.675107086000935,
+      "seconds": 1.6495658359999652,
       "zlib_bytes": 55432,
       "bz2_bytes": 56163,
       "lzma_bytes": 55512
@@ -2189,7 +2199,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.7831505430003745,
+      "seconds": 1.7325548820008407,
       "zlib_bytes": 46338,
       "bz2_bytes": 46873,
       "lzma_bytes": 46524
@@ -2215,7 +2225,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.819146277000982,
+      "seconds": 1.7792708509987278,
       "zlib_bytes": 87141,
       "bz2_bytes": 87586,
       "lzma_bytes": 85704
@@ -2241,7 +2251,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 300,
-      "seconds": 1.9011446549993707,
+      "seconds": 1.88650873199731,
       "zlib_bytes": 78128,
       "bz2_bytes": 78587,
       "lzma_bytes": 77780
@@ -2268,7 +2278,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.6429015440007788,
+      "seconds": 1.5918447350013594,
       "zlib_bytes": 9077,
       "bz2_bytes": 12492,
       "lzma_bytes": 8640
@@ -2294,7 +2304,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.739541893999558,
+      "seconds": 1.6673608789969876,
       "zlib_bytes": 7350,
       "bz2_bytes": 10117,
       "lzma_bytes": 7016
@@ -2321,7 +2331,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.7473083280019637,
+      "seconds": 1.7062893309994251,
       "zlib_bytes": 17410,
       "bz2_bytes": 22421,
       "lzma_bytes": 16760
@@ -2347,7 +2357,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.8354030110021995,
+      "seconds": 1.8108161249983823,
       "zlib_bytes": 14261,
       "bz2_bytes": 18481,
       "lzma_bytes": 13852
@@ -2374,7 +2384,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.7904681210020499,
+      "seconds": 1.7276434479972522,
       "zlib_bytes": 32394,
       "bz2_bytes": 40670,
       "lzma_bytes": 31572
@@ -2400,7 +2410,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.887156862001575,
+      "seconds": 1.8413086849977844,
       "zlib_bytes": 27774,
       "bz2_bytes": 35006,
       "lzma_bytes": 27312
@@ -2427,7 +2437,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.6281791960027476,
+      "seconds": 1.5773152660003689,
       "zlib_bytes": 9116,
       "bz2_bytes": 12534,
       "lzma_bytes": 8664
@@ -2453,7 +2463,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.7313480849988991,
+      "seconds": 1.7128942010022001,
       "zlib_bytes": 7343,
       "bz2_bytes": 10140,
       "lzma_bytes": 7016
@@ -2480,7 +2490,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.6937388759979513,
+      "seconds": 1.6642928179971932,
       "zlib_bytes": 17224,
       "bz2_bytes": 22266,
       "lzma_bytes": 16464
@@ -2506,7 +2516,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.7859469969989732,
+      "seconds": 1.7964227280026535,
       "zlib_bytes": 14259,
       "bz2_bytes": 18463,
       "lzma_bytes": 13848
@@ -2533,7 +2543,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.7514708950002387,
+      "seconds": 1.7976873370025714,
       "zlib_bytes": 30578,
       "bz2_bytes": 39006,
       "lzma_bytes": 29396
@@ -2559,7 +2569,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.8517535739993036,
+      "seconds": 1.837555717000214,
       "zlib_bytes": 27810,
       "bz2_bytes": 35056,
       "lzma_bytes": 27380
@@ -2586,7 +2596,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.622261210999568,
+      "seconds": 1.6240020010009175,
       "zlib_bytes": 9077,
       "bz2_bytes": 12489,
       "lzma_bytes": 8636
@@ -2612,7 +2622,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 40,
-      "seconds": 1.6671581849986978,
+      "seconds": 1.662850980002986,
       "zlib_bytes": 477,
       "bz2_bytes": 819,
       "lzma_bytes": 420
@@ -2639,7 +2649,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.712562220000109,
+      "seconds": 1.6663339320002706,
       "zlib_bytes": 17403,
       "bz2_bytes": 22431,
       "lzma_bytes": 16740
@@ -2665,7 +2675,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 8,
-      "seconds": 1.7364283940005407,
+      "seconds": 1.7592391269972723,
       "zlib_bytes": 916,
       "bz2_bytes": 1423,
       "lzma_bytes": 532
@@ -2692,7 +2702,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.7409236649982631,
+      "seconds": 1.7059468669976923,
       "zlib_bytes": 32395,
       "bz2_bytes": 40726,
       "lzma_bytes": 31616
@@ -2718,7 +2728,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 72,
-      "seconds": 1.785470005001116,
+      "seconds": 1.7880401599977631,
       "zlib_bytes": 1838,
       "bz2_bytes": 1939,
       "lzma_bytes": 856
@@ -2745,7 +2755,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 64,
-      "seconds": 1.642721275002259,
+      "seconds": 1.6294648529983533,
       "zlib_bytes": 1237,
       "bz2_bytes": 2084,
       "lzma_bytes": 1136
@@ -2771,7 +2781,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 8,
-      "seconds": 1.6510831870000402,
+      "seconds": 1.6532872380012122,
       "zlib_bytes": 945,
       "bz2_bytes": 1741,
       "lzma_bytes": 868
@@ -2798,7 +2808,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 128,
-      "seconds": 1.7372248729989224,
+      "seconds": 1.731785812000453,
       "zlib_bytes": 3644,
       "bz2_bytes": 5019,
       "lzma_bytes": 3056
@@ -2824,7 +2834,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 8,
-      "seconds": 1.7364161719997355,
+      "seconds": 1.7283794159993704,
       "zlib_bytes": 2601,
       "bz2_bytes": 3716,
       "lzma_bytes": 2004
@@ -2851,7 +2861,7 @@
       "exact": true,
       "rule_matches_on_observed": false,
       "depth_found": 253,
-      "seconds": 1.8079060199997912,
+      "seconds": 1.777262425999652,
       "zlib_bytes": 7485,
       "bz2_bytes": 6178,
       "lzma_bytes": 3272
@@ -2877,7 +2887,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.8256983459978073,
+      "seconds": 1.8338591039973835,
       "zlib_bytes": 6106,
       "bz2_bytes": 7241,
       "lzma_bytes": 4420
@@ -2904,7 +2914,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.6361853160015016,
+      "seconds": 1.5916784789988014,
       "zlib_bytes": 9070,
       "bz2_bytes": 12459,
       "lzma_bytes": 8628
@@ -2930,7 +2940,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 199,
-      "seconds": 1.6997462740000628,
+      "seconds": 1.7151321819983423,
       "zlib_bytes": 7337,
       "bz2_bytes": 10117,
       "lzma_bytes": 7012
@@ -2957,7 +2967,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.6985046610025165,
+      "seconds": 1.6786181799980113,
       "zlib_bytes": 17345,
       "bz2_bytes": 22415,
       "lzma_bytes": 16720
@@ -2983,7 +2993,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.804277709001326,
+      "seconds": 1.8261933940011659,
       "zlib_bytes": 14263,
       "bz2_bytes": 18474,
       "lzma_bytes": 13832
@@ -3010,7 +3020,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.7235839899985876,
+      "seconds": 1.7225069829983113,
       "zlib_bytes": 32260,
       "bz2_bytes": 40653,
       "lzma_bytes": 31412
@@ -3036,7 +3046,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 199,
-      "seconds": 1.8201490159990499,
+      "seconds": 1.8630319320000126,
       "zlib_bytes": 27177,
       "bz2_bytes": 34519,
       "lzma_bytes": 26512
@@ -3063,7 +3073,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 64,
-      "seconds": 1.62274714600062,
+      "seconds": 1.645594355002686,
       "zlib_bytes": 1192,
       "bz2_bytes": 2022,
       "lzma_bytes": 1096
@@ -3089,7 +3099,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 8,
-      "seconds": 1.651850709997234,
+      "seconds": 1.6374142990025575,
       "zlib_bytes": 883,
       "bz2_bytes": 1545,
       "lzma_bytes": 796
@@ -3116,7 +3126,7 @@
       "exact": true,
       "rule_matches_on_observed": false,
       "depth_found": 127,
-      "seconds": 1.7552636319996964,
+      "seconds": 1.7333828789996915,
       "zlib_bytes": 3460,
       "bz2_bytes": 4650,
       "lzma_bytes": 2944
@@ -3142,7 +3152,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 8,
-      "seconds": 1.74843798800066,
+      "seconds": 1.7206331650013453,
       "zlib_bytes": 2205,
       "bz2_bytes": 3032,
       "lzma_bytes": 1636
@@ -3169,7 +3179,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 256,
-      "seconds": 1.825722338999185,
+      "seconds": 1.7890144060002058,
       "zlib_bytes": 14650,
       "bz2_bytes": 9360,
       "lzma_bytes": 6124
@@ -3195,7 +3205,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.8153635659982683,
+      "seconds": 1.8400553450010193,
       "zlib_bytes": 4882,
       "bz2_bytes": 5370,
       "lzma_bytes": 3128
@@ -3222,7 +3232,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.6243830249986786,
+      "seconds": 1.611770029001491,
       "zlib_bytes": 9063,
       "bz2_bytes": 12444,
       "lzma_bytes": 8616
@@ -3248,7 +3258,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.7089602730011393,
+      "seconds": 1.7196145080015413,
       "zlib_bytes": 7343,
       "bz2_bytes": 10135,
       "lzma_bytes": 7016
@@ -3275,7 +3285,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.6822626149987627,
+      "seconds": 1.6594336640009715,
       "zlib_bytes": 17228,
       "bz2_bytes": 22299,
       "lzma_bytes": 16508
@@ -3301,7 +3311,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.7940175849980733,
+      "seconds": 1.7936008220021904,
       "zlib_bytes": 14261,
       "bz2_bytes": 18461,
       "lzma_bytes": 13844
@@ -3328,7 +3338,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.7598210869982722,
+      "seconds": 1.7130349940016458,
       "zlib_bytes": 30498,
       "bz2_bytes": 38327,
       "lzma_bytes": 28964
@@ -3354,7 +3364,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.849967653000931,
+      "seconds": 1.8280544430017471,
       "zlib_bytes": 25410,
       "bz2_bytes": 32088,
       "lzma_bytes": 23848
@@ -3381,7 +3391,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.6355347089993302,
+      "seconds": 1.605496496998967,
       "zlib_bytes": 9109,
       "bz2_bytes": 12533,
       "lzma_bytes": 8664
@@ -3407,7 +3417,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.711590664999676,
+      "seconds": 1.6950076639986946,
       "zlib_bytes": 7342,
       "bz2_bytes": 10127,
       "lzma_bytes": 7016
@@ -3434,7 +3444,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.702561109999806,
+      "seconds": 1.695362099999329,
       "zlib_bytes": 17499,
       "bz2_bytes": 22561,
       "lzma_bytes": 16796
@@ -3460,7 +3470,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.7951251250015048,
+      "seconds": 1.7704815859979135,
       "zlib_bytes": 14263,
       "bz2_bytes": 18480,
       "lzma_bytes": 13856
@@ -3487,7 +3497,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.735554584996862,
+      "seconds": 1.7203625440015458,
       "zlib_bytes": 32527,
       "bz2_bytes": 40954,
       "lzma_bytes": 31572
@@ -3513,7 +3523,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.8572039949976897,
+      "seconds": 1.8314491380006075,
       "zlib_bytes": 27816,
       "bz2_bytes": 35071,
       "lzma_bytes": 27396
@@ -3539,7 +3549,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.1659384339982353,
+      "seconds": 1.1451865199996973,
       "zlib_bytes": 52186,
       "bz2_bytes": 52941,
       "lzma_bytes": 52684
@@ -3565,7 +3575,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.0830206360005832,
+      "seconds": 1.0784497389977332,
       "zlib_bytes": 13227,
       "bz2_bytes": 13688,
       "lzma_bytes": 13276
@@ -3591,7 +3601,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.0551560469975811,
+      "seconds": 1.051368927997828,
       "zlib_bytes": 16015,
       "bz2_bytes": 16548,
       "lzma_bytes": 16128
@@ -3617,7 +3627,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.0986023709992878,
+      "seconds": 1.0664343310018012,
       "zlib_bytes": 31628,
       "bz2_bytes": 32223,
       "lzma_bytes": 31968
@@ -3643,7 +3653,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.0939428679994307,
+      "seconds": 1.0817854830020224,
       "zlib_bytes": 13227,
       "bz2_bytes": 13677,
       "lzma_bytes": 13276
@@ -3669,7 +3679,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.148344889999862,
+      "seconds": 1.1397754249992431,
       "zlib_bytes": 48188,
       "bz2_bytes": 48522,
       "lzma_bytes": 47844
@@ -3695,7 +3705,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.0895208270012517,
+      "seconds": 1.0810807879970525,
       "zlib_bytes": 13227,
       "bz2_bytes": 13678,
       "lzma_bytes": 13276
@@ -3721,7 +3731,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.0850854129967047,
+      "seconds": 1.0795801390013366,
       "zlib_bytes": 13227,
       "bz2_bytes": 13704,
       "lzma_bytes": 13276
@@ -3747,7 +3757,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.1712937609991059,
+      "seconds": 1.1517182040006446,
       "zlib_bytes": 52890,
       "bz2_bytes": 53448,
       "lzma_bytes": 52924
@@ -3773,7 +3783,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.09482337299778,
+      "seconds": 1.0982130560005317,
       "zlib_bytes": 26448,
       "bz2_bytes": 26906,
       "lzma_bytes": 26492
@@ -3799,7 +3809,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.077807407000364,
+      "seconds": 1.0655592190014431,
       "zlib_bytes": 31646,
       "bz2_bytes": 32225,
       "lzma_bytes": 31884
@@ -3825,7 +3835,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.1393924950025394,
+      "seconds": 1.1524275470001157,
       "zlib_bytes": 51694,
       "bz2_bytes": 52603,
       "lzma_bytes": 51352
@@ -3851,7 +3861,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.102734607000457,
+      "seconds": 1.0881892569996126,
       "zlib_bytes": 13227,
       "bz2_bytes": 13715,
       "lzma_bytes": 13276
@@ -3877,7 +3887,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.1067895160012995,
+      "seconds": 1.0958989440005098,
       "zlib_bytes": 30587,
       "bz2_bytes": 31395,
       "lzma_bytes": 30720
@@ -3903,7 +3913,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 0,
-      "seconds": 1.1361627869991935,
+      "seconds": 1.1137859049995313,
       "zlib_bytes": 55389,
       "bz2_bytes": 57115,
       "lzma_bytes": 54912
@@ -3929,7 +3939,7 @@
       "exact": true,
       "rule_matches_on_observed": true,
       "depth_found": 200,
-      "seconds": 1.0930661870006588,
+      "seconds": 1.072910820999823,
       "zlib_bytes": 13227,
       "bz2_bytes": 13691,
       "lzma_bytes": 13276
@@ -3955,7 +3965,7 @@
       "exact": false,
       "rule_matches_on_observed": false,
       "depth_found": null,
-      "seconds": 0.025761639000847936,
+      "seconds": 0.026296023999748286,
       "zlib_bytes": 16061,
       "bz2_bytes": 16578,
       "lzma_bytes": 16172
@@ -3981,7 +3991,7 @@
       "exact": false,
       "rule_matches_on_observed": false,
       "depth_found": null,
-      "seconds": 0.0330968460002623,
+      "seconds": 0.033801768000557786,
       "zlib_bytes": 30245,
       "bz2_bytes": 31189,
       "lzma_bytes": 30376
@@ -4007,7 +4017,7 @@
       "exact": false,
       "rule_matches_on_observed": false,
       "depth_found": null,
-      "seconds": 0.1290093559982779,
+      "seconds": 0.13303660699966713,
       "zlib_bytes": 306,
       "bz2_bytes": 322,
       "lzma_bytes": 288
@@ -4033,7 +4043,7 @@
       "exact": false,
       "rule_matches_on_observed": false,
       "depth_found": null,
-      "seconds": 0.28496464999989257,
+      "seconds": 0.28586859600181924,
       "zlib_bytes": 610,
       "bz2_bytes": 606,
       "lzma_bytes": 440
@@ -4059,7 +4069,7 @@
       "exact": false,
       "rule_matches_on_observed": false,
       "depth_found": null,
-      "seconds": 0.027116910998302046,
+      "seconds": 0.02689269500115188,
       "zlib_bytes": 9409,
       "bz2_bytes": 9796,
       "lzma_bytes": 7248
@@ -4085,7 +4095,7 @@
       "exact": false,
       "rule_matches_on_observed": false,
       "depth_found": null,
-      "seconds": 0.0383126769993396,
+      "seconds": 0.039455269998143194,
       "zlib_bytes": 13378,
       "bz2_bytes": 13719,
       "lzma_bytes": 9656
@@ -4111,7 +4121,7 @@
       "exact": false,
       "rule_matches_on_observed": false,
       "depth_found": null,
-      "seconds": 0.03628889699757565,
+      "seconds": 0.0377328460017452,
       "zlib_bytes": 211,
       "bz2_bytes": 195,
       "lzma_bytes": 208
@@ -4137,7 +4147,7 @@
       "exact": false,
       "rule_matches_on_observed": false,
       "depth_found": null,
-      "seconds": 0.05492641899763839,
+      "seconds": 0.05129499000031501,
       "zlib_bytes": 294,
       "bz2_bytes": 196,
       "lzma_bytes": 240
@@ -4163,7 +4173,7 @@
       "exact": false,
       "rule_matches_on_observed": false,
       "depth_found": null,
-      "seconds": 0.039071442999556893,
+      "seconds": 0.04137756100317347,
       "zlib_bytes": 16356,
       "bz2_bytes": 16802,
       "lzma_bytes": 16476
@@ -4189,7 +4199,7 @@
       "exact": false,
       "rule_matches_on_observed": false,
       "depth_found": null,
-      "seconds": 0.051648257998749614,
+      "seconds": 0.04798166799810133,
       "zlib_bytes": 32021,
       "bz2_bytes": 32564,
       "lzma_bytes": 32364
@@ -4215,7 +4225,7 @@
       "exact": false,
       "rule_matches_on_observed": false,
       "depth_found": null,
-      "seconds": 0.03863209500195808,
+      "seconds": 0.0395367860000988,
       "zlib_bytes": 16368,
       "bz2_bytes": 16825,
       "lzma_bytes": 16476
@@ -4241,7 +4251,7 @@
       "exact": false,
       "rule_matches_on_observed": false,
       "depth_found": null,
-      "seconds": 0.04901897099989583,
+      "seconds": 0.054145062997122295,
       "zlib_bytes": 31932,
       "bz2_bytes": 32500,
       "lzma_bytes": 32268
@@ -4267,7 +4277,7 @@
       "exact": false,
       "rule_matches_on_observed": false,
       "depth_found": null,
-      "seconds": 0.040779363000183366,
+      "seconds": 0.03899619900039397,
       "zlib_bytes": 16339,
       "bz2_bytes": 16776,
       "lzma_bytes": 16476
@@ -4293,7 +4303,7 @@
       "exact": false,
       "rule_matches_on_observed": false,
       "depth_found": null,
-      "seconds": 0.04806287699830136,
+      "seconds": 0.04777838400332257,
       "zlib_bytes": 31850,
       "bz2_bytes": 32382,
       "lzma_bytes": 32212
@@ -4319,7 +4329,7 @@
       "exact": false,
       "rule_matches_on_observed": false,
       "depth_found": null,
-      "seconds": 0.03833546899841167,
+      "seconds": 0.038004590998752974,
       "zlib_bytes": 16358,
       "bz2_bytes": 16785,
       "lzma_bytes": 16476
@@ -4345,7 +4355,7 @@
       "exact": false,
       "rule_matches_on_observed": false,
       "depth_found": null,
-      "seconds": 0.052566122001735494,
+      "seconds": 0.04642045199943823,
       "zlib_bytes": 32194,
       "bz2_bytes": 32704,
       "lzma_bytes": 32576

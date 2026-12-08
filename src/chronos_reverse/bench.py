@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import bz2
 import lzma
+import os
 import platform
 import sys
 import time
@@ -278,7 +279,37 @@ def mbb(results: list[CaseResult], quick: bool, seed: int = SEED) -> dict[str, A
     }
 
 
-def details_doc(results: list[CaseResult], negs: list[dict[str, Any]], quick: bool) -> dict[str, Any]:
+def throughput(seed: int = SEED) -> dict[str, float]:
+    """Cell updates per second of the packed automaton: one rule, and a batch of all 256 rules."""
+    from chronos_reverse import second_order
+    from chronos_reverse.bits import pack
+    from chronos_reverse.eca import apply_packed, rule_masks
+
+    gen = rng(seed)
+    n, steps = 1024, 2000
+    p = pack(gen.integers(0, 2, size=(2, n), dtype=np.uint8))
+    t0 = time.perf_counter()
+    second_order.run(p[0], p[1], n, 30, 1, steps)
+    single = n * steps / (time.perf_counter() - t0)
+    rows = pack(gen.integers(0, 2, size=(256, n), dtype=np.uint8))
+    masks = rule_masks(np.arange(256), 1)
+    t0 = time.perf_counter()
+    for _ in range(200):
+        rows = apply_packed(rows, n, masks, 1)
+    batch = 256 * n * 200 / (time.perf_counter() - t0)
+    return {
+        "single_rule_cell_updates_per_s": round(single),
+        "batch_256_rules_cell_updates_per_s": round(batch),
+    }
+
+
+def details_doc(
+    results: list[CaseResult],
+    negs: list[dict[str, Any]],
+    quick: bool,
+    total_seconds: float | None = None,
+    jobs: int = 1,
+) -> dict[str, Any]:
     exact = [r for r in results if r.exact]
     by_cons: dict[str, list[int]] = {}
     for r in results:
@@ -307,9 +338,24 @@ def details_doc(results: list[CaseResult], negs: list[dict[str, Any]], quick: bo
             and r.true_program_bytes is not None
             and r.program_bytes <= r.true_program_bytes
         ),
+        "programs_strictly_shorter_than_truth": sum(
+            1
+            for r in exact
+            if r.program_bytes is not None
+            and r.true_program_bytes is not None
+            and r.program_bytes < r.true_program_bytes
+        ),
+        "in_space_cases_with_burn_in": sum(
+            1 for r in results if r.case.kind == "in-space" and r.case.burn_in
+        ),
         "same_construction_width_and_rule_as_generator": sum(r.rule_matches_on_observed for r in results),
         "median_seconds_per_find": float(np.median([r.seconds for r in results])),
         "max_seconds_per_find": float(max(r.seconds for r in results)),
+        "bench_total_seconds": None if total_seconds is None else round(total_seconds, 1),
+        "worker_processes": jobs,
+        "logical_cpus": os.cpu_count(),
+        "each_find_runs_in_one_process": True,
+        "throughput": throughput(),
         "negatives": negs,
         "false_claims_on_negatives": sum(1 for n in negs if n["found"]),
         "results": [{**asdict(r), "case": asdict(r.case)} for r in results],

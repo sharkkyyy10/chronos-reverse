@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from pathlib import Path
 
 import typer
@@ -140,11 +141,13 @@ def bench(
     """Run the Meaning Budget Benchmark; per-case details go to bench_details.json beside --out."""
     if quick == full:
         raise typer.BadParameter("pass exactly one of --quick or --full")
+    t0 = time.perf_counter()
     results, negs = bench_mod.run_details(quick=quick, jobs=jobs)
+    total = time.perf_counter() - t0
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(bench_mod.mbb(results, quick), indent=2) + "\n")
     details = out.parent / "bench_details.json"
-    details.write_text(json.dumps(bench_mod.details_doc(results, negs, quick), indent=2) + "\n")
+    details.write_text(json.dumps(bench_mod.details_doc(results, negs, quick, total, jobs), indent=2) + "\n")
     typer.echo(f"wrote {out} and {details}")
 
 
