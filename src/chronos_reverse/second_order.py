@@ -10,7 +10,7 @@ from __future__ import annotations
 import numpy as np
 
 from chronos_reverse.bits import Bits, Words, pack, unpack
-from chronos_reverse.eca import apply_packed, apply_rule
+from chronos_reverse.eca import apply_packed, apply_rule, check_rule
 
 SEED_ROWS = 2
 
@@ -46,8 +46,11 @@ def trajectory(seed: Bits, rule: int, radius: int, steps: int) -> Bits:
     Returns ``steps + 2`` unpacked rows.
     """
     seed = np.asarray(seed, dtype=np.uint8)
-    if seed.shape[0] != SEED_ROWS:
+    if seed.ndim != 2 or seed.shape[0] != SEED_ROWS:
         raise ValueError("second-order seed is two rows")
+    if steps < 0:
+        raise ValueError("steps must be non-negative")
+    check_rule(rule, radius)
     n = seed.shape[1]
     out = np.empty((steps + 2, pack(seed[:1]).shape[1]), dtype=np.uint64)
     packed = pack(seed)

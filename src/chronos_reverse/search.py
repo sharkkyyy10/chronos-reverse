@@ -14,6 +14,7 @@ constructions and both rule radii:
    description length; only the top 16 get the full backward run.
 3. **Run backwards** from the first two rows (the data itself is checked in bulk by step 1) until the
    total backward step count reaches ``max_steps``, tracking the state of minimum description length.
+   Data longer than ``max_steps`` rows is still checked in full; it just gets no steps beyond its start.
 4. **Verify** by running the program forward from that state; it must reproduce the input exactly.
 
 A generator is reported only if verification passes and ``size(.crev) < zlib(data) - 32``. Otherwise
@@ -33,6 +34,7 @@ import numpy.typing as npt
 
 from chronos_reverse import eca, feistel, second_order
 from chronos_reverse.bits import Bits, Words, bytes_to_bits, pack, unpack
+from chronos_reverse.format import MAX_WIDTH as MAX_PROGRAM_WIDTH
 from chronos_reverse.format import Program, expand, header_size, seed_blob
 from chronos_reverse.mdl import MARGIN, beats_zlib, dl
 
@@ -95,15 +97,14 @@ class SearchReport:
         return (
             f"widths {widths}; constructions {', '.join(self.constructions)}; "
             f"rule radius {', '.join(map(str, self.radii))} (every truth table, read from the data); "
-            f"Feistel schedules of period <= {MAX_PERIOD}; up to {self.max_steps} backward steps"
+            f"Feistel schedules of period <= {MAX_PERIOD}; up to {self.max_steps} backward steps from the "
+            "last row (every data row is always checked, even past that limit)"
         )
 
 
 def candidate_widths(n_bits: int, lo: int = MIN_WIDTH, hi: int = MAX_WIDTH) -> list[int]:
-    """Divisors of the bit length in ``[lo, hi]`` (power-of-two widths are among them when they divide)."""
-    out = {w for w in range(lo, min(hi, n_bits) + 1) if n_bits % w == 0}
-    out |= {1 << k for k in range(5, 13) if lo <= (1 << k) <= hi and n_bits % (1 << k) == 0}
-    return sorted(out)
+    """Divisors of the bit length in ``[lo, hi]`` (so every power-of-two width in range that divides)."""
+    return [w for w in range(lo, min(hi, n_bits) + 1) if n_bits % w == 0]
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -359,7 +360,8 @@ def find(
     """Search for a short reversible generator of ``data``."""
     t0 = time.perf_counter()
     n_bits = 8 * len(data)
-    ws = sorted({w for w in (widths or candidate_widths(n_bits)) if 0 < w <= n_bits and n_bits % w == 0})
+    asked = candidate_widths(n_bits) if widths is None else widths
+    ws = sorted({w for w in asked if 0 < w <= min(n_bits, MAX_PROGRAM_WIDTH) and n_bits % w == 0})
     dl_data = dl(data)
     report = SearchReport(
         found=False,

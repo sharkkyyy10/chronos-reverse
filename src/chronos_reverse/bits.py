@@ -86,6 +86,8 @@ def bits_to_bytes(bits: Bits) -> bytes:
 
 def bytes_to_rows(data: bytes, n: int) -> Bits:
     """Interpret ``data`` as rows of ``n`` cells. ``8 * len(data)`` must be a multiple of ``n``."""
+    if n < 1:
+        raise ValueError("row width must be positive")
     bits = bytes_to_bits(data)
     if bits.size % n:
         raise ValueError(f"{bits.size} bits do not split into rows of {n}")

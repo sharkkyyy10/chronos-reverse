@@ -55,6 +55,10 @@ class Program:
             raise ValueError(f"unknown construction {self.construction!r}")
         if not self.rules or (self.construction == "second-order" and len(self.rules) != 1):
             raise ValueError("second-order programs have exactly one rule")
+        if len(self.rules) > 255:
+            raise ValueError("at most 255 rules in a schedule")
+        if not 0 <= self.steps <= 0xFFFF_FFFF:
+            raise ValueError("steps must be between 0 and 2**32 - 1")
         for r in self.rules:
             check_rule(r, self.radius)
         if not 1 <= self.width <= MAX_WIDTH:

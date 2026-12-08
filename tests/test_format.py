@@ -90,3 +90,11 @@ def test_excessive_work_rejected() -> None:
 def test_decoder_never_crashes_unexpectedly(blob: bytes) -> None:
     with contextlib.suppress(crev.CrevError):
         crev.decode(blob)
+
+
+def test_program_field_bounds() -> None:
+    seed = np.zeros((2, 8), dtype=np.uint8)
+    with pytest.raises(ValueError):
+        crev.Program("second-order", 1, (30,), 8, -1, 1, seed)
+    with pytest.raises(ValueError):
+        crev.Program("feistel", 1, tuple([30] * 256), 8, 4, 1, np.zeros((1, 8), dtype=np.uint8))

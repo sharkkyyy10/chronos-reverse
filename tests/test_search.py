@@ -100,3 +100,10 @@ def test_candidate_widths() -> None:
     ws = candidate_widths(8 * 1000)
     assert all(8000 % w == 0 and 32 <= w <= 4096 for w in ws)
     assert candidate_widths(16) == []
+
+
+def test_explicit_widths_respected() -> None:
+    data = bytes(range(256)) * 32
+    assert find(data, widths=[]).widths == []
+    assert find(data, widths=[65536 * 2]).widths == []
+    assert candidate_widths(0) == []

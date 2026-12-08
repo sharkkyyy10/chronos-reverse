@@ -13,7 +13,7 @@ from collections.abc import Sequence
 import numpy as np
 
 from chronos_reverse.bits import Bits, Words, pack, unpack
-from chronos_reverse.eca import apply_rule
+from chronos_reverse.eca import apply_rule, check_rule
 
 SEED_ROWS = 1
 
@@ -30,6 +30,13 @@ def round_forward(left: Words, right: Words, h: int, rule: int, radius: int) -> 
 
 def round_backward(left: Words, right: Words, h: int, rule: int, radius: int) -> tuple[Words, Words]:
     return right ^ apply_rule(left, h, rule, radius), left
+
+
+def check_schedule(schedule: Sequence[int], radius: int) -> None:
+    if not schedule:
+        raise ValueError("the rule schedule is empty")
+    for r in schedule:
+        check_rule(r, radius)
 
 
 def split(row: Bits) -> tuple[Words, Words]:
@@ -49,6 +56,7 @@ def run(row: Bits, schedule: Sequence[int], radius: int, rounds: int, start_roun
     ``start_round`` is the index of the first round to apply going forward; going backward the first
     round undone is ``start_round - 1``.
     """
+    check_schedule(schedule, radius)
     h = half(np.asarray(row).shape[-1])
     left, right = split(row)
     p = len(schedule)
@@ -63,7 +71,14 @@ def run(row: Bits, schedule: Sequence[int], radius: int, rounds: int, start_roun
 
 def trajectory(seed: Bits, schedule: Sequence[int], radius: int, rounds: int) -> Bits:
     """The seed row followed by the state after each of ``rounds`` rounds (``rounds + 1`` rows)."""
-    seed = np.asarray(seed, dtype=np.uint8).reshape(-1)
+    seed = np.asarray(seed, dtype=np.uint8)
+    if seed.ndim == 2 and seed.shape[0] == 1:
+        seed = seed[0]
+    if seed.ndim != 1:
+        raise ValueError("a Feistel seed is one row")
+    if rounds < 0:
+        raise ValueError("rounds must be non-negative")
+    check_schedule(schedule, radius)
     h = half(seed.size)
     left, right = split(seed)
     out_l = np.empty((rounds + 1, left.shape[-1]), dtype=np.uint64)
