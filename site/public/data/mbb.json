@@ -1,0 +1,94 @@
+{
+  "mbb_version": 1,
+  "protocol": "chronos-reverse",
+  "protocol_version": "0.1.0",
+  "task": "exact_regeneration",
+  "quality_metric": "exact_recovery_rate",
+  "budget_unit": "bytes",
+  "runs": [
+    {
+      "method": "ours",
+      "points": [
+        {
+          "budget": 512,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 16
+        },
+        {
+          "budget": 1024,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 16
+        },
+        {
+          "budget": 2048,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 16
+        }
+      ]
+    },
+    {
+      "method": "baseline:zlib-9",
+      "points": [
+        {
+          "budget": 512,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 16
+        },
+        {
+          "budget": 1024,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 16
+        },
+        {
+          "budget": 2048,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 16
+        }
+      ]
+    },
+    {
+      "method": "baseline:lzma",
+      "points": [
+        {
+          "budget": 512,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 16
+        },
+        {
+          "budget": 1024,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 16
+        },
+        {
+          "budget": 2048,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 16
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.14.8",
+    "platform": "linux-x86_64",
+    "seed": 1234
+  },
+  "generated_by": "chronos-reverse bench --full --out results/mbb.json"
+}
