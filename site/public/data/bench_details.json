@@ -1,0 +1,4354 @@
+{
+  "generated_by": "chronos-reverse bench --full --out results/mbb.json",
+  "cases": 160,
+  "exact_recoveries": 144,
+  "recovery_by_group": {
+    "feistel r1": {
+      "n": 24,
+      "exact": 24
+    },
+    "feistel r1 burn-in": {
+      "n": 24,
+      "exact": 24
+    },
+    "outside search space: first-order": {
+      "n": 8,
+      "exact": 0
+    },
+    "outside search space: radius-3": {
+      "n": 8,
+      "exact": 0
+    },
+    "second-order r1": {
+      "n": 40,
+      "exact": 40
+    },
+    "second-order r1 burn-in": {
+      "n": 40,
+      "exact": 40
+    },
+    "second-order r2": {
+      "n": 6,
+      "exact": 6
+    },
+    "second-order r2 burn-in": {
+      "n": 10,
+      "exact": 10
+    }
+  },
+  "median_program_bytes": 48.0,
+  "median_true_program_bytes": 48.0,
+  "median_data_bytes": 29616.0,
+  "median_zlib_bytes": 14260.0,
+  "median_lzma_bytes": 13276.0,
+  "programs_not_larger_than_truth": 144,
+  "same_construction_width_and_rule_as_generator": 142,
+  "median_seconds_per_find": 1.6504835975010792,
+  "max_seconds_per_find": 2.0115527419984573,
+  "negatives": [
+    {
+      "input": "random bytes (1024 B)",
+      "bytes": 1024,
+      "zlib_bytes": 1035,
+      "zlib_ratio": 1.0107,
+      "found": false,
+      "message": "no short generator found within the search space",
+      "best_verified_program_bytes": null,
+      "program_to_zlib_ratio": null,
+      "widths_tried": 8,
+      "tasks": 32,
+      "seconds": 0.002
+    },
+    {
+      "input": "random bytes (4096 B)",
+      "bytes": 4096,
+      "zlib_bytes": 4107,
+      "zlib_ratio": 1.0027,
+      "found": false,
+      "message": "no short generator found within the search space",
+      "best_verified_program_bytes": null,
+      "program_to_zlib_ratio": null,
+      "widths_tried": 8,
+      "tasks": 32,
+      "seconds": 0.004
+    },
+    {
+      "input": "random bytes (16384 B)",
+      "bytes": 16384,
+      "zlib_bytes": 16395,
+      "zlib_ratio": 1.0007,
+      "found": false,
+      "message": "no short generator found within the search space",
+      "best_verified_program_bytes": null,
+      "program_to_zlib_ratio": null,
+      "widths_tried": 8,
+      "tasks": 32,
+      "seconds": 0.013
+    },
+    {
+      "input": "random bytes (65536 B)",
+      "bytes": 65536,
+      "zlib_bytes": 65562,
+      "zlib_ratio": 1.0004,
+      "found": false,
+      "message": "no short generator found within the search space",
+      "best_verified_program_bytes": null,
+      "program_to_zlib_ratio": null,
+      "widths_tried": 8,
+      "tasks": 32,
+      "seconds": 0.018
+    },
+    {
+      "input": "random bytes (262144 B)",
+      "bytes": 262144,
+      "zlib_bytes": 262230,
+      "zlib_ratio": 1.0003,
+      "found": false,
+      "message": "no short generator found within the search space",
+      "best_verified_program_bytes": null,
+      "program_to_zlib_ratio": null,
+      "widths_tried": 8,
+      "tasks": 32,
+      "seconds": 0.024
+    },
+    {
+      "input": "public-domain.txt",
+      "bytes": 3212,
+      "zlib_bytes": 1539,
+      "zlib_ratio": 0.4791,
+      "found": false,
+      "message": "no short generator found within the search space",
+      "best_verified_program_bytes": null,
+      "program_to_zlib_ratio": null,
+      "widths_tried": 14,
+      "tasks": 56,
+      "seconds": 0.004
+    },
+    {
+      "input": "synthetic.png",
+      "bytes": 133174,
+      "zlib_bytes": 133225,
+      "zlib_ratio": 1.0004,
+      "found": false,
+      "message": "no short generator found within the search space",
+      "best_verified_program_bytes": null,
+      "program_to_zlib_ratio": null,
+      "widths_tried": 0,
+      "tasks": 0,
+      "seconds": 0.002
+    },
+    {
+      "input": "synthetic.wav",
+      "bytes": 66194,
+      "zlib_bytes": 61935,
+      "zlib_ratio": 0.9357,
+      "found": false,
+      "message": "no short generator found within the search space",
+      "best_verified_program_bytes": null,
+      "program_to_zlib_ratio": null,
+      "widths_tried": 6,
+      "tasks": 24,
+      "seconds": 0.011
+    },
+    {
+      "input": "rule 30 output with one bit flipped",
+      "bytes": 32832,
+      "zlib_bytes": 29892,
+      "zlib_ratio": 0.9105,
+      "found": false,
+      "message": "no short generator found within the search space",
+      "best_verified_program_bytes": null,
+      "program_to_zlib_ratio": null,
+      "widths_tried": 47,
+      "tasks": 188,
+      "seconds": 0.067
+    }
+  ],
+  "false_claims_on_negatives": 0,
+  "results": [
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          30
+        ],
+        "radius": 1,
+        "width": 64,
+        "steps": 1024,
+        "seed": 101,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 8208,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.5146274149992678,
+      "zlib_bytes": 8219,
+      "bz2_bytes": 8663,
+      "lzma_bytes": 8268
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          30
+        ],
+        "radius": 1,
+        "width": 64,
+        "steps": 1024,
+        "seed": 102,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 5808,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.5652917189981963,
+      "zlib_bytes": 5819,
+      "bz2_bytes": 6327,
+      "lzma_bytes": 5868
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          30
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 103,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16416,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.5757629809995706,
+      "zlib_bytes": 15959,
+      "bz2_bytes": 16443,
+      "lzma_bytes": 16020
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          30
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 104,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 11616,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 299,
+      "seconds": 1.6985137520023272,
+      "zlib_bytes": 11627,
+      "bz2_bytes": 12101,
+      "lzma_bytes": 11676
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          30
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 105,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32832,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.6430013550016156,
+      "zlib_bytes": 29872,
+      "bz2_bytes": 30432,
+      "lzma_bytes": 29816
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          30
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 106,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 23232,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 299,
+      "seconds": 1.8032229039999947,
+      "zlib_bytes": 23248,
+      "bz2_bytes": 23708,
+      "lzma_bytes": 23292
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          30
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 107,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65664,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.7038405060011428,
+      "zlib_bytes": 51746,
+      "bz2_bytes": 52405,
+      "lzma_bytes": 51644
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          30
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 108,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 46464,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.8252103209997586,
+      "zlib_bytes": 44273,
+      "bz2_bytes": 44890,
+      "lzma_bytes": 44720
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          30
+        ],
+        "radius": 1,
+        "width": 1024,
+        "steps": 1024,
+        "seed": 109,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 131328,
+      "true_program_bytes": 50,
+      "found": true,
+      "program_bytes": 50,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.9518600960000185,
+      "zlib_bytes": 70816,
+      "bz2_bytes": 71004,
+      "lzma_bytes": 69432
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          30
+        ],
+        "radius": 1,
+        "width": 1024,
+        "steps": 1024,
+        "seed": 110,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 92928,
+      "true_program_bytes": 50,
+      "found": true,
+      "program_bytes": 50,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 2.0115527419984573,
+      "zlib_bytes": 63376,
+      "bz2_bytes": 63828,
+      "lzma_bytes": 63148
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          45
+        ],
+        "radius": 1,
+        "width": 64,
+        "steps": 1024,
+        "seed": 111,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 8208,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.5515653600014048,
+      "zlib_bytes": 8219,
+      "bz2_bytes": 8675,
+      "lzma_bytes": 8268
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          45
+        ],
+        "radius": 1,
+        "width": 64,
+        "steps": 1024,
+        "seed": 112,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 5808,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.6142951209985767,
+      "zlib_bytes": 5819,
+      "bz2_bytes": 6339,
+      "lzma_bytes": 5868
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          45
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 113,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16416,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.6721642859993153,
+      "zlib_bytes": 16113,
+      "bz2_bytes": 16608,
+      "lzma_bytes": 16220
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          45
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 114,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 11616,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.6767408899977454,
+      "zlib_bytes": 11627,
+      "bz2_bytes": 12087,
+      "lzma_bytes": 11676
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          45
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 115,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32832,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.6333624879989657,
+      "zlib_bytes": 30729,
+      "bz2_bytes": 31452,
+      "lzma_bytes": 30820
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          45
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 116,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 23232,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.7301104699981806,
+      "zlib_bytes": 23248,
+      "bz2_bytes": 23699,
+      "lzma_bytes": 23292
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          45
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 117,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65664,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.6800581400020747,
+      "zlib_bytes": 55316,
+      "bz2_bytes": 56669,
+      "lzma_bytes": 55396
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          45
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 118,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 46464,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.7478215789997193,
+      "zlib_bytes": 46389,
+      "bz2_bytes": 46992,
+      "lzma_bytes": 46524
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          45
+        ],
+        "radius": 1,
+        "width": 1024,
+        "steps": 1024,
+        "seed": 119,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 131328,
+      "true_program_bytes": 50,
+      "found": true,
+      "program_bytes": 50,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.8436905160015158,
+      "zlib_bytes": 86152,
+      "bz2_bytes": 89006,
+      "lzma_bytes": 84792
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          45
+        ],
+        "radius": 1,
+        "width": 1024,
+        "steps": 1024,
+        "seed": 120,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 92928,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.9282343459999538,
+      "zlib_bytes": 76713,
+      "bz2_bytes": 79415,
+      "lzma_bytes": 76560
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          90
+        ],
+        "radius": 1,
+        "width": 64,
+        "steps": 1024,
+        "seed": 121,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 8208,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 44,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 32,
+      "seconds": 1.5105033759973594,
+      "zlib_bytes": 406,
+      "bz2_bytes": 619,
+      "lzma_bytes": 360
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          90
+        ],
+        "radius": 1,
+        "width": 64,
+        "steps": 1024,
+        "seed": 122,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 5808,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 45,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 11,
+      "seconds": 1.455869363999227,
+      "zlib_bytes": 398,
+      "bz2_bytes": 655,
+      "lzma_bytes": 360
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          90
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 123,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16416,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 45,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 64,
+      "seconds": 1.590123518002656,
+      "zlib_bytes": 687,
+      "bz2_bytes": 1084,
+      "lzma_bytes": 424
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          90
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 124,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 11616,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 44,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 108,
+      "seconds": 1.5666799300015555,
+      "zlib_bytes": 671,
+      "bz2_bytes": 755,
+      "lzma_bytes": 368
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          90
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 125,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32832,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 45,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 128,
+      "seconds": 1.7044952129981539,
+      "zlib_bytes": 1300,
+      "bz2_bytes": 1585,
+      "lzma_bytes": 452
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          90
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 126,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 23232,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 45,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 172,
+      "seconds": 1.6362048539995158,
+      "zlib_bytes": 1284,
+      "bz2_bytes": 1369,
+      "lzma_bytes": 528
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          90
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 127,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65664,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 45,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 256,
+      "seconds": 1.7215101959991443,
+      "zlib_bytes": 4663,
+      "bz2_bytes": 2223,
+      "lzma_bytes": 676
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          90
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 128,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 46464,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 45,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 44,
+      "seconds": 1.625300570998661,
+      "zlib_bytes": 3261,
+      "bz2_bytes": 1898,
+      "lzma_bytes": 688
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          90
+        ],
+        "radius": 1,
+        "width": 1024,
+        "steps": 1024,
+        "seed": 129,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 131328,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 46,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 512,
+      "seconds": 1.8274306429993885,
+      "zlib_bytes": 4695,
+      "bz2_bytes": 2634,
+      "lzma_bytes": 1288
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          90
+        ],
+        "radius": 1,
+        "width": 1024,
+        "steps": 1024,
+        "seed": 130,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 92928,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 46,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 812,
+      "seconds": 1.90913618400009,
+      "zlib_bytes": 3325,
+      "bz2_bytes": 2170,
+      "lzma_bytes": 960
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          105
+        ],
+        "radius": 1,
+        "width": 64,
+        "steps": 1024,
+        "seed": 131,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 8208,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.480184713997005,
+      "zlib_bytes": 819,
+      "bz2_bytes": 1511,
+      "lzma_bytes": 796
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          105
+        ],
+        "radius": 1,
+        "width": 64,
+        "steps": 1024,
+        "seed": 132,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 5808,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 12,
+      "seconds": 1.4889900400012266,
+      "zlib_bytes": 816,
+      "bz2_bytes": 1411,
+      "lzma_bytes": 800
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          105
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 133,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16416,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.53684728799999,
+      "zlib_bytes": 2182,
+      "bz2_bytes": 3316,
+      "lzma_bytes": 1820
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          105
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 134,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 11616,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 108,
+      "seconds": 1.527931755001191,
+      "zlib_bytes": 2120,
+      "bz2_bytes": 2952,
+      "lzma_bytes": 1800
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          105
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 135,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32832,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.539469529001508,
+      "zlib_bytes": 4997,
+      "bz2_bytes": 5982,
+      "lzma_bytes": 3668
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          105
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 136,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 23232,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 297,
+      "seconds": 1.6389634959996329,
+      "zlib_bytes": 4659,
+      "bz2_bytes": 5094,
+      "lzma_bytes": 3572
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          105
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 137,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65664,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.6009201140004734,
+      "zlib_bytes": 13434,
+      "bz2_bytes": 9989,
+      "lzma_bytes": 7308
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          105
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 138,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 46464,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.673721598002885,
+      "zlib_bytes": 10656,
+      "bz2_bytes": 9490,
+      "lzma_bytes": 7564
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          105
+        ],
+        "radius": 1,
+        "width": 1024,
+        "steps": 1024,
+        "seed": 139,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 131328,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.6315248999999312,
+      "zlib_bytes": 21093,
+      "bz2_bytes": 14567,
+      "lzma_bytes": 11540
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          105
+        ],
+        "radius": 1,
+        "width": 1024,
+        "steps": 1024,
+        "seed": 140,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 92928,
+      "true_program_bytes": 50,
+      "found": true,
+      "program_bytes": 50,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.7246148080012063,
+      "zlib_bytes": 16758,
+      "bz2_bytes": 12820,
+      "lzma_bytes": 10064
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          110
+        ],
+        "radius": 1,
+        "width": 64,
+        "steps": 1024,
+        "seed": 141,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 8208,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.5025426089996472,
+      "zlib_bytes": 8162,
+      "bz2_bytes": 8652,
+      "lzma_bytes": 8232
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          110
+        ],
+        "radius": 1,
+        "width": 64,
+        "steps": 1024,
+        "seed": 142,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 5808,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 298,
+      "seconds": 1.551584095999715,
+      "zlib_bytes": 5819,
+      "bz2_bytes": 6324,
+      "lzma_bytes": 5868
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          110
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 143,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16416,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.566188703996886,
+      "zlib_bytes": 15708,
+      "bz2_bytes": 16289,
+      "lzma_bytes": 15756
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          110
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 144,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 11616,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 299,
+      "seconds": 1.6714886679983465,
+      "zlib_bytes": 11627,
+      "bz2_bytes": 12096,
+      "lzma_bytes": 11676
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          110
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 145,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32832,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.5542834030020458,
+      "zlib_bytes": 28452,
+      "bz2_bytes": 29575,
+      "lzma_bytes": 28264
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          110
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 146,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 23232,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.6498840080021182,
+      "zlib_bytes": 23248,
+      "bz2_bytes": 23710,
+      "lzma_bytes": 23292
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          110
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 147,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65664,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.6862560519984982,
+      "zlib_bytes": 43841,
+      "bz2_bytes": 46402,
+      "lzma_bytes": 42760
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          110
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 148,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 46464,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.7393944470022689,
+      "zlib_bytes": 39517,
+      "bz2_bytes": 41676,
+      "lzma_bytes": 39104
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          110
+        ],
+        "radius": 1,
+        "width": 1024,
+        "steps": 1024,
+        "seed": 149,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 131328,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.8693913019997126,
+      "zlib_bytes": 49310,
+      "bz2_bytes": 52205,
+      "lzma_bytes": 46260
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          110
+        ],
+        "radius": 1,
+        "width": 1024,
+        "steps": 1024,
+        "seed": 150,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 92928,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 299,
+      "seconds": 1.9046881220019714,
+      "zlib_bytes": 41446,
+      "bz2_bytes": 44827,
+      "lzma_bytes": 38792
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          150
+        ],
+        "radius": 1,
+        "width": 64,
+        "steps": 1024,
+        "seed": 151,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 8208,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.5136553219999769,
+      "zlib_bytes": 759,
+      "bz2_bytes": 1369,
+      "lzma_bytes": 712
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          150
+        ],
+        "radius": 1,
+        "width": 64,
+        "steps": 1024,
+        "seed": 152,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 5808,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 12,
+      "seconds": 1.4887207229985506,
+      "zlib_bytes": 740,
+      "bz2_bytes": 1231,
+      "lzma_bytes": 688
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          150
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 153,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16416,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.5612069239978155,
+      "zlib_bytes": 1810,
+      "bz2_bytes": 2692,
+      "lzma_bytes": 1476
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          150
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 154,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 11616,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 11,
+      "seconds": 1.5649755929989624,
+      "zlib_bytes": 1783,
+      "bz2_bytes": 2412,
+      "lzma_bytes": 1424
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          150
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 155,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32832,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.543198929997743,
+      "zlib_bytes": 3947,
+      "bz2_bytes": 4603,
+      "lzma_bytes": 2464
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          150
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 156,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 23232,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 299,
+      "seconds": 1.6732160499996098,
+      "zlib_bytes": 3669,
+      "bz2_bytes": 4011,
+      "lzma_bytes": 2332
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          150
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 157,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65664,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.6026294859984773,
+      "zlib_bytes": 10553,
+      "bz2_bytes": 7364,
+      "lzma_bytes": 4372
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          150
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 158,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 46464,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.6654581840011815,
+      "zlib_bytes": 8370,
+      "bz2_bytes": 6537,
+      "lzma_bytes": 4264
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          150
+        ],
+        "radius": 1,
+        "width": 1024,
+        "steps": 1024,
+        "seed": 159,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 131328,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.677666848001536,
+      "zlib_bytes": 16197,
+      "bz2_bytes": 10023,
+      "lzma_bytes": 7552
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          150
+        ],
+        "radius": 1,
+        "width": 1024,
+        "steps": 1024,
+        "seed": 160,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 92928,
+      "true_program_bytes": 50,
+      "found": true,
+      "program_bytes": 50,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.7440100839994557,
+      "zlib_bytes": 13745,
+      "bz2_bytes": 8668,
+      "lzma_bytes": 6636
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          184
+        ],
+        "radius": 1,
+        "width": 64,
+        "steps": 1024,
+        "seed": 161,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 8208,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.458565681001346,
+      "zlib_bytes": 8166,
+      "bz2_bytes": 8659,
+      "lzma_bytes": 8244
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          184
+        ],
+        "radius": 1,
+        "width": 64,
+        "steps": 1024,
+        "seed": 162,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 5808,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.5733311869989848,
+      "zlib_bytes": 5819,
+      "bz2_bytes": 6363,
+      "lzma_bytes": 5868
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          184
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 163,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16416,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.5951739699994505,
+      "zlib_bytes": 15594,
+      "bz2_bytes": 16141,
+      "lzma_bytes": 15496
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          184
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 164,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 11616,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 294,
+      "seconds": 1.6896530980011448,
+      "zlib_bytes": 11627,
+      "bz2_bytes": 12101,
+      "lzma_bytes": 11676
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          184
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 165,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32832,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.668847804001416,
+      "zlib_bytes": 26536,
+      "bz2_bytes": 27405,
+      "lzma_bytes": 25388
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          184
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 166,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 23232,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 298,
+      "seconds": 1.7497616549990198,
+      "zlib_bytes": 23248,
+      "bz2_bytes": 23700,
+      "lzma_bytes": 23292
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          184
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 167,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65664,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.755031037999288,
+      "zlib_bytes": 28742,
+      "bz2_bytes": 30391,
+      "lzma_bytes": 24384
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          184
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 168,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 46464,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.801879431000998,
+      "zlib_bytes": 40258,
+      "bz2_bytes": 41244,
+      "lzma_bytes": 39252
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          184
+        ],
+        "radius": 1,
+        "width": 1024,
+        "steps": 1024,
+        "seed": 169,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 131328,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.8709771430003457,
+      "zlib_bytes": 46993,
+      "bz2_bytes": 46507,
+      "lzma_bytes": 41904
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          184
+        ],
+        "radius": 1,
+        "width": 1024,
+        "steps": 1024,
+        "seed": 170,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 92928,
+      "true_program_bytes": 50,
+      "found": true,
+      "program_bytes": 50,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.9645243129998562,
+      "zlib_bytes": 25807,
+      "bz2_bytes": 26233,
+      "lzma_bytes": 21316
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          225
+        ],
+        "radius": 1,
+        "width": 64,
+        "steps": 1024,
+        "seed": 171,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 8208,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.5174183899980562,
+      "zlib_bytes": 8219,
+      "bz2_bytes": 8717,
+      "lzma_bytes": 8268
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          225
+        ],
+        "radius": 1,
+        "width": 64,
+        "steps": 1024,
+        "seed": 172,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 5808,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.5534213989994896,
+      "zlib_bytes": 5819,
+      "bz2_bytes": 6308,
+      "lzma_bytes": 5868
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          225
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 173,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16416,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.5499445620007464,
+      "zlib_bytes": 16049,
+      "bz2_bytes": 16514,
+      "lzma_bytes": 16180
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          225
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 174,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 11616,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.6117044640013773,
+      "zlib_bytes": 11627,
+      "bz2_bytes": 12082,
+      "lzma_bytes": 11676
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          225
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 175,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32832,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.5675540720003482,
+      "zlib_bytes": 30552,
+      "bz2_bytes": 31053,
+      "lzma_bytes": 30692
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          225
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 176,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 23232,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.664631218998693,
+      "zlib_bytes": 23248,
+      "bz2_bytes": 23704,
+      "lzma_bytes": 23292
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          225
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 177,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65664,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.675107086000935,
+      "zlib_bytes": 55432,
+      "bz2_bytes": 56163,
+      "lzma_bytes": 55512
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          225
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 178,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 46464,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.7831505430003745,
+      "zlib_bytes": 46338,
+      "bz2_bytes": 46873,
+      "lzma_bytes": 46524
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          225
+        ],
+        "radius": 1,
+        "width": 1024,
+        "steps": 1024,
+        "seed": 179,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 131328,
+      "true_program_bytes": 50,
+      "found": true,
+      "program_bytes": 50,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.819146277000982,
+      "zlib_bytes": 87141,
+      "bz2_bytes": 87586,
+      "lzma_bytes": 85704
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          225
+        ],
+        "radius": 1,
+        "width": 1024,
+        "steps": 1024,
+        "seed": 180,
+        "burn_in": 300,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 92928,
+      "true_program_bytes": 50,
+      "found": true,
+      "program_bytes": 50,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 300,
+      "seconds": 1.9011446549993707,
+      "zlib_bytes": 78128,
+      "bz2_bytes": 78587,
+      "lzma_bytes": 77780
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          30,
+          90
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 181,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16400,
+      "true_program_bytes": 51,
+      "found": true,
+      "program_bytes": 51,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.6429015440007788,
+      "zlib_bytes": 9077,
+      "bz2_bytes": 12492,
+      "lzma_bytes": 8640
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          30
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 182,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 13200,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.739541893999558,
+      "zlib_bytes": 7350,
+      "bz2_bytes": 10117,
+      "lzma_bytes": 7016
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          30,
+          90
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 183,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32800,
+      "true_program_bytes": 52,
+      "found": true,
+      "program_bytes": 52,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.7473083280019637,
+      "zlib_bytes": 17410,
+      "bz2_bytes": 22421,
+      "lzma_bytes": 16760
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          30
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 184,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 26400,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.8354030110021995,
+      "zlib_bytes": 14261,
+      "bz2_bytes": 18481,
+      "lzma_bytes": 13852
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          30,
+          90
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 185,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65600,
+      "true_program_bytes": 52,
+      "found": true,
+      "program_bytes": 52,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.7904681210020499,
+      "zlib_bytes": 32394,
+      "bz2_bytes": 40670,
+      "lzma_bytes": 31572
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          30
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 186,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 52800,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.887156862001575,
+      "zlib_bytes": 27774,
+      "bz2_bytes": 35006,
+      "lzma_bytes": 27312
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          45,
+          90
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 187,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16400,
+      "true_program_bytes": 51,
+      "found": true,
+      "program_bytes": 51,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.6281791960027476,
+      "zlib_bytes": 9116,
+      "bz2_bytes": 12534,
+      "lzma_bytes": 8664
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          45
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 188,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 13200,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.7313480849988991,
+      "zlib_bytes": 7343,
+      "bz2_bytes": 10140,
+      "lzma_bytes": 7016
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          45,
+          90
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 189,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32800,
+      "true_program_bytes": 52,
+      "found": true,
+      "program_bytes": 52,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.6937388759979513,
+      "zlib_bytes": 17224,
+      "bz2_bytes": 22266,
+      "lzma_bytes": 16464
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          45
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 190,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 26400,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.7859469969989732,
+      "zlib_bytes": 14259,
+      "bz2_bytes": 18463,
+      "lzma_bytes": 13848
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          45,
+          90
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 191,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65600,
+      "true_program_bytes": 52,
+      "found": true,
+      "program_bytes": 52,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.7514708950002387,
+      "zlib_bytes": 30578,
+      "bz2_bytes": 39006,
+      "lzma_bytes": 29396
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          45
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 192,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 52800,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.8517535739993036,
+      "zlib_bytes": 27810,
+      "bz2_bytes": 35056,
+      "lzma_bytes": 27380
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          90,
+          30
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 193,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16400,
+      "true_program_bytes": 51,
+      "found": true,
+      "program_bytes": 51,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.622261210999568,
+      "zlib_bytes": 9077,
+      "bz2_bytes": 12489,
+      "lzma_bytes": 8636
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          90
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 194,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 13200,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 44,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 40,
+      "seconds": 1.6671581849986978,
+      "zlib_bytes": 477,
+      "bz2_bytes": 819,
+      "lzma_bytes": 420
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          90,
+          30
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 195,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32800,
+      "true_program_bytes": 52,
+      "found": true,
+      "program_bytes": 52,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.712562220000109,
+      "zlib_bytes": 17403,
+      "bz2_bytes": 22431,
+      "lzma_bytes": 16740
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          90
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 196,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 26400,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 45,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 8,
+      "seconds": 1.7364283940005407,
+      "zlib_bytes": 916,
+      "bz2_bytes": 1423,
+      "lzma_bytes": 532
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          90,
+          30
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 197,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65600,
+      "true_program_bytes": 53,
+      "found": true,
+      "program_bytes": 53,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.7409236649982631,
+      "zlib_bytes": 32395,
+      "bz2_bytes": 40726,
+      "lzma_bytes": 31616
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          90
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 198,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 52800,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 45,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 72,
+      "seconds": 1.785470005001116,
+      "zlib_bytes": 1838,
+      "bz2_bytes": 1939,
+      "lzma_bytes": 856
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          105,
+          90
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 199,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16400,
+      "true_program_bytes": 51,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 64,
+      "seconds": 1.642721275002259,
+      "zlib_bytes": 1237,
+      "bz2_bytes": 2084,
+      "lzma_bytes": 1136
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          105
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 200,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 13200,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 8,
+      "seconds": 1.6510831870000402,
+      "zlib_bytes": 945,
+      "bz2_bytes": 1741,
+      "lzma_bytes": 868
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          105,
+          90
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 201,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32800,
+      "true_program_bytes": 52,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 128,
+      "seconds": 1.7372248729989224,
+      "zlib_bytes": 3644,
+      "bz2_bytes": 5019,
+      "lzma_bytes": 3056
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          105
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 202,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 26400,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 8,
+      "seconds": 1.7364161719997355,
+      "zlib_bytes": 2601,
+      "bz2_bytes": 3716,
+      "lzma_bytes": 2004
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          105,
+          90
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 203,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65600,
+      "true_program_bytes": 52,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": false,
+      "depth_found": 253,
+      "seconds": 1.8079060199997912,
+      "zlib_bytes": 7485,
+      "bz2_bytes": 6178,
+      "lzma_bytes": 3272
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          105
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 204,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 52800,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.8256983459978073,
+      "zlib_bytes": 6106,
+      "bz2_bytes": 7241,
+      "lzma_bytes": 4420
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          110,
+          90
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 205,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16400,
+      "true_program_bytes": 51,
+      "found": true,
+      "program_bytes": 51,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.6361853160015016,
+      "zlib_bytes": 9070,
+      "bz2_bytes": 12459,
+      "lzma_bytes": 8628
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          110
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 206,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 13200,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 199,
+      "seconds": 1.6997462740000628,
+      "zlib_bytes": 7337,
+      "bz2_bytes": 10117,
+      "lzma_bytes": 7012
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          110,
+          90
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 207,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32800,
+      "true_program_bytes": 52,
+      "found": true,
+      "program_bytes": 52,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.6985046610025165,
+      "zlib_bytes": 17345,
+      "bz2_bytes": 22415,
+      "lzma_bytes": 16720
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          110
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 208,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 26400,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.804277709001326,
+      "zlib_bytes": 14263,
+      "bz2_bytes": 18474,
+      "lzma_bytes": 13832
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          110,
+          90
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 209,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65600,
+      "true_program_bytes": 52,
+      "found": true,
+      "program_bytes": 52,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.7235839899985876,
+      "zlib_bytes": 32260,
+      "bz2_bytes": 40653,
+      "lzma_bytes": 31412
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          110
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 210,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 52800,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 199,
+      "seconds": 1.8201490159990499,
+      "zlib_bytes": 27177,
+      "bz2_bytes": 34519,
+      "lzma_bytes": 26512
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          150,
+          90
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 211,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16400,
+      "true_program_bytes": 51,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 64,
+      "seconds": 1.62274714600062,
+      "zlib_bytes": 1192,
+      "bz2_bytes": 2022,
+      "lzma_bytes": 1096
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          150
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 212,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 13200,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 8,
+      "seconds": 1.651850709997234,
+      "zlib_bytes": 883,
+      "bz2_bytes": 1545,
+      "lzma_bytes": 796
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          150,
+          90
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 213,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32800,
+      "true_program_bytes": 52,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": false,
+      "depth_found": 127,
+      "seconds": 1.7552636319996964,
+      "zlib_bytes": 3460,
+      "bz2_bytes": 4650,
+      "lzma_bytes": 2944
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          150
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 214,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 26400,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 8,
+      "seconds": 1.74843798800066,
+      "zlib_bytes": 2205,
+      "bz2_bytes": 3032,
+      "lzma_bytes": 1636
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          150,
+          90
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 215,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65600,
+      "true_program_bytes": 52,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 256,
+      "seconds": 1.825722338999185,
+      "zlib_bytes": 14650,
+      "bz2_bytes": 9360,
+      "lzma_bytes": 6124
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          150
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 216,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 52800,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.8153635659982683,
+      "zlib_bytes": 4882,
+      "bz2_bytes": 5370,
+      "lzma_bytes": 3128
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          184,
+          90
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 217,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16400,
+      "true_program_bytes": 51,
+      "found": true,
+      "program_bytes": 51,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.6243830249986786,
+      "zlib_bytes": 9063,
+      "bz2_bytes": 12444,
+      "lzma_bytes": 8616
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          184
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 218,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 13200,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.7089602730011393,
+      "zlib_bytes": 7343,
+      "bz2_bytes": 10135,
+      "lzma_bytes": 7016
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          184,
+          90
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 219,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32800,
+      "true_program_bytes": 52,
+      "found": true,
+      "program_bytes": 52,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.6822626149987627,
+      "zlib_bytes": 17228,
+      "bz2_bytes": 22299,
+      "lzma_bytes": 16508
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          184
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 220,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 26400,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.7940175849980733,
+      "zlib_bytes": 14261,
+      "bz2_bytes": 18461,
+      "lzma_bytes": 13844
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          184,
+          90
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 221,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65600,
+      "true_program_bytes": 52,
+      "found": true,
+      "program_bytes": 52,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.7598210869982722,
+      "zlib_bytes": 30498,
+      "bz2_bytes": 38327,
+      "lzma_bytes": 28964
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          184
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 222,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 52800,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.849967653000931,
+      "zlib_bytes": 25410,
+      "bz2_bytes": 32088,
+      "lzma_bytes": 23848
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          225,
+          90
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 223,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16400,
+      "true_program_bytes": 51,
+      "found": true,
+      "program_bytes": 51,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.6355347089993302,
+      "zlib_bytes": 9109,
+      "bz2_bytes": 12533,
+      "lzma_bytes": 8664
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          225
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 224,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 13200,
+      "true_program_bytes": 47,
+      "found": true,
+      "program_bytes": 47,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.711590664999676,
+      "zlib_bytes": 7342,
+      "bz2_bytes": 10127,
+      "lzma_bytes": 7016
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          225,
+          90
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 225,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32800,
+      "true_program_bytes": 52,
+      "found": true,
+      "program_bytes": 52,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.702561109999806,
+      "zlib_bytes": 17499,
+      "bz2_bytes": 22561,
+      "lzma_bytes": 16796
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          225
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 226,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 26400,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.7951251250015048,
+      "zlib_bytes": 14263,
+      "bz2_bytes": 18480,
+      "lzma_bytes": 13856
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          225,
+          90
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 227,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65600,
+      "true_program_bytes": 52,
+      "found": true,
+      "program_bytes": 52,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.735554584996862,
+      "zlib_bytes": 32527,
+      "bz2_bytes": 40954,
+      "lzma_bytes": 31572
+    },
+    {
+      "case": {
+        "construction": "feistel",
+        "rules": [
+          225
+        ],
+        "radius": 1,
+        "width": 512,
+        "steps": 1024,
+        "seed": 228,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 52800,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.8572039949976897,
+      "zlib_bytes": 27816,
+      "bz2_bytes": 35071,
+      "lzma_bytes": 27396
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          4206279610
+        ],
+        "radius": 2,
+        "width": 512,
+        "steps": 1024,
+        "seed": 229,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 52864,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.1659384339982353,
+      "zlib_bytes": 52186,
+      "bz2_bytes": 52941,
+      "lzma_bytes": 52684
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          1632928247
+        ],
+        "radius": 2,
+        "width": 128,
+        "steps": 1024,
+        "seed": 230,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 13216,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.0830206360005832,
+      "zlib_bytes": 13227,
+      "bz2_bytes": 13688,
+      "lzma_bytes": 13276
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          450510478
+        ],
+        "radius": 2,
+        "width": 128,
+        "steps": 1024,
+        "seed": 231,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 16416,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.0551560469975811,
+      "zlib_bytes": 16015,
+      "bz2_bytes": 16548,
+      "lzma_bytes": 16128
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          1370511430
+        ],
+        "radius": 2,
+        "width": 256,
+        "steps": 1024,
+        "seed": 232,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32832,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.0986023709992878,
+      "zlib_bytes": 31628,
+      "bz2_bytes": 32223,
+      "lzma_bytes": 31968
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          3418182023
+        ],
+        "radius": 2,
+        "width": 128,
+        "steps": 1024,
+        "seed": 233,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 13216,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.0939428679994307,
+      "zlib_bytes": 13227,
+      "bz2_bytes": 13677,
+      "lzma_bytes": 13276
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          1368092806
+        ],
+        "radius": 2,
+        "width": 512,
+        "steps": 1024,
+        "seed": 234,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 52864,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.148344889999862,
+      "zlib_bytes": 48188,
+      "bz2_bytes": 48522,
+      "lzma_bytes": 47844
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          4115992315
+        ],
+        "radius": 2,
+        "width": 128,
+        "steps": 1024,
+        "seed": 235,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 13216,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.0895208270012517,
+      "zlib_bytes": 13227,
+      "bz2_bytes": 13678,
+      "lzma_bytes": 13276
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          1894106871
+        ],
+        "radius": 2,
+        "width": 128,
+        "steps": 1024,
+        "seed": 236,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 13216,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.0850854129967047,
+      "zlib_bytes": 13227,
+      "bz2_bytes": 13704,
+      "lzma_bytes": 13276
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          3853010525
+        ],
+        "radius": 2,
+        "width": 512,
+        "steps": 1024,
+        "seed": 237,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 52864,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.1712937609991059,
+      "zlib_bytes": 52890,
+      "bz2_bytes": 53448,
+      "lzma_bytes": 52924
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          3709810947
+        ],
+        "radius": 2,
+        "width": 256,
+        "steps": 1024,
+        "seed": 238,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 26432,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.09482337299778,
+      "zlib_bytes": 26448,
+      "bz2_bytes": 26906,
+      "lzma_bytes": 26492
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          4102042285
+        ],
+        "radius": 2,
+        "width": 256,
+        "steps": 1024,
+        "seed": 239,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32832,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.077807407000364,
+      "zlib_bytes": 31646,
+      "bz2_bytes": 32225,
+      "lzma_bytes": 31884
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          3160055252
+        ],
+        "radius": 2,
+        "width": 512,
+        "steps": 1024,
+        "seed": 240,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65664,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.1393924950025394,
+      "zlib_bytes": 51694,
+      "bz2_bytes": 52603,
+      "lzma_bytes": 51352
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          3724109896
+        ],
+        "radius": 2,
+        "width": 128,
+        "steps": 1024,
+        "seed": 241,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 13216,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.102734607000457,
+      "zlib_bytes": 13227,
+      "bz2_bytes": 13715,
+      "lzma_bytes": 13276
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          3738403840
+        ],
+        "radius": 2,
+        "width": 256,
+        "steps": 1024,
+        "seed": 242,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 32832,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.1067895160012995,
+      "zlib_bytes": 30587,
+      "bz2_bytes": 31395,
+      "lzma_bytes": 30720
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          697216971
+        ],
+        "radius": 2,
+        "width": 512,
+        "steps": 1024,
+        "seed": 243,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 65664,
+      "true_program_bytes": 49,
+      "found": true,
+      "program_bytes": 49,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 0,
+      "seconds": 1.1361627869991935,
+      "zlib_bytes": 55389,
+      "bz2_bytes": 57115,
+      "lzma_bytes": 54912
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          2882945340
+        ],
+        "radius": 2,
+        "width": 128,
+        "steps": 1024,
+        "seed": 244,
+        "burn_in": 200,
+        "max_steps": 8192,
+        "kind": "in-space"
+      },
+      "data_bytes": 13216,
+      "true_program_bytes": 48,
+      "found": true,
+      "program_bytes": 48,
+      "exact": true,
+      "rule_matches_on_observed": true,
+      "depth_found": 200,
+      "seconds": 1.0930661870006588,
+      "zlib_bytes": 13227,
+      "bz2_bytes": 13691,
+      "lzma_bytes": 13276
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          30
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 245,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "first-order"
+      },
+      "data_bytes": 16400,
+      "true_program_bytes": null,
+      "found": false,
+      "program_bytes": null,
+      "exact": false,
+      "rule_matches_on_observed": false,
+      "depth_found": null,
+      "seconds": 0.025761639000847936,
+      "zlib_bytes": 16061,
+      "bz2_bytes": 16578,
+      "lzma_bytes": 16172
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          30
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 246,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "first-order"
+      },
+      "data_bytes": 32800,
+      "true_program_bytes": null,
+      "found": false,
+      "program_bytes": null,
+      "exact": false,
+      "rule_matches_on_observed": false,
+      "depth_found": null,
+      "seconds": 0.0330968460002623,
+      "zlib_bytes": 30245,
+      "bz2_bytes": 31189,
+      "lzma_bytes": 30376
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          90
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 247,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "first-order"
+      },
+      "data_bytes": 16400,
+      "true_program_bytes": null,
+      "found": false,
+      "program_bytes": null,
+      "exact": false,
+      "rule_matches_on_observed": false,
+      "depth_found": null,
+      "seconds": 0.1290093559982779,
+      "zlib_bytes": 306,
+      "bz2_bytes": 322,
+      "lzma_bytes": 288
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          90
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 248,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "first-order"
+      },
+      "data_bytes": 32800,
+      "true_program_bytes": null,
+      "found": false,
+      "program_bytes": null,
+      "exact": false,
+      "rule_matches_on_observed": false,
+      "depth_found": null,
+      "seconds": 0.28496464999989257,
+      "zlib_bytes": 610,
+      "bz2_bytes": 606,
+      "lzma_bytes": 440
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          110
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 249,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "first-order"
+      },
+      "data_bytes": 16400,
+      "true_program_bytes": null,
+      "found": false,
+      "program_bytes": null,
+      "exact": false,
+      "rule_matches_on_observed": false,
+      "depth_found": null,
+      "seconds": 0.027116910998302046,
+      "zlib_bytes": 9409,
+      "bz2_bytes": 9796,
+      "lzma_bytes": 7248
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          110
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 250,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "first-order"
+      },
+      "data_bytes": 32800,
+      "true_program_bytes": null,
+      "found": false,
+      "program_bytes": null,
+      "exact": false,
+      "rule_matches_on_observed": false,
+      "depth_found": null,
+      "seconds": 0.0383126769993396,
+      "zlib_bytes": 13378,
+      "bz2_bytes": 13719,
+      "lzma_bytes": 9656
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          184
+        ],
+        "radius": 1,
+        "width": 128,
+        "steps": 1024,
+        "seed": 251,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "first-order"
+      },
+      "data_bytes": 16400,
+      "true_program_bytes": null,
+      "found": false,
+      "program_bytes": null,
+      "exact": false,
+      "rule_matches_on_observed": false,
+      "depth_found": null,
+      "seconds": 0.03628889699757565,
+      "zlib_bytes": 211,
+      "bz2_bytes": 195,
+      "lzma_bytes": 208
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          184
+        ],
+        "radius": 1,
+        "width": 256,
+        "steps": 1024,
+        "seed": 252,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "first-order"
+      },
+      "data_bytes": 32800,
+      "true_program_bytes": null,
+      "found": false,
+      "program_bytes": null,
+      "exact": false,
+      "rule_matches_on_observed": false,
+      "depth_found": null,
+      "seconds": 0.05492641899763839,
+      "zlib_bytes": 294,
+      "bz2_bytes": 196,
+      "lzma_bytes": 240
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          0
+        ],
+        "radius": 3,
+        "width": 128,
+        "steps": 1024,
+        "seed": 253,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "radius-3"
+      },
+      "data_bytes": 16416,
+      "true_program_bytes": null,
+      "found": false,
+      "program_bytes": null,
+      "exact": false,
+      "rule_matches_on_observed": false,
+      "depth_found": null,
+      "seconds": 0.039071442999556893,
+      "zlib_bytes": 16356,
+      "bz2_bytes": 16802,
+      "lzma_bytes": 16476
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          1
+        ],
+        "radius": 3,
+        "width": 256,
+        "steps": 1024,
+        "seed": 254,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "radius-3"
+      },
+      "data_bytes": 32832,
+      "true_program_bytes": null,
+      "found": false,
+      "program_bytes": null,
+      "exact": false,
+      "rule_matches_on_observed": false,
+      "depth_found": null,
+      "seconds": 0.051648257998749614,
+      "zlib_bytes": 32021,
+      "bz2_bytes": 32564,
+      "lzma_bytes": 32364
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          2
+        ],
+        "radius": 3,
+        "width": 128,
+        "steps": 1024,
+        "seed": 255,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "radius-3"
+      },
+      "data_bytes": 16416,
+      "true_program_bytes": null,
+      "found": false,
+      "program_bytes": null,
+      "exact": false,
+      "rule_matches_on_observed": false,
+      "depth_found": null,
+      "seconds": 0.03863209500195808,
+      "zlib_bytes": 16368,
+      "bz2_bytes": 16825,
+      "lzma_bytes": 16476
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          3
+        ],
+        "radius": 3,
+        "width": 256,
+        "steps": 1024,
+        "seed": 256,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "radius-3"
+      },
+      "data_bytes": 32832,
+      "true_program_bytes": null,
+      "found": false,
+      "program_bytes": null,
+      "exact": false,
+      "rule_matches_on_observed": false,
+      "depth_found": null,
+      "seconds": 0.04901897099989583,
+      "zlib_bytes": 31932,
+      "bz2_bytes": 32500,
+      "lzma_bytes": 32268
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          4
+        ],
+        "radius": 3,
+        "width": 128,
+        "steps": 1024,
+        "seed": 257,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "radius-3"
+      },
+      "data_bytes": 16416,
+      "true_program_bytes": null,
+      "found": false,
+      "program_bytes": null,
+      "exact": false,
+      "rule_matches_on_observed": false,
+      "depth_found": null,
+      "seconds": 0.040779363000183366,
+      "zlib_bytes": 16339,
+      "bz2_bytes": 16776,
+      "lzma_bytes": 16476
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          5
+        ],
+        "radius": 3,
+        "width": 256,
+        "steps": 1024,
+        "seed": 258,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "radius-3"
+      },
+      "data_bytes": 32832,
+      "true_program_bytes": null,
+      "found": false,
+      "program_bytes": null,
+      "exact": false,
+      "rule_matches_on_observed": false,
+      "depth_found": null,
+      "seconds": 0.04806287699830136,
+      "zlib_bytes": 31850,
+      "bz2_bytes": 32382,
+      "lzma_bytes": 32212
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          6
+        ],
+        "radius": 3,
+        "width": 128,
+        "steps": 1024,
+        "seed": 259,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "radius-3"
+      },
+      "data_bytes": 16416,
+      "true_program_bytes": null,
+      "found": false,
+      "program_bytes": null,
+      "exact": false,
+      "rule_matches_on_observed": false,
+      "depth_found": null,
+      "seconds": 0.03833546899841167,
+      "zlib_bytes": 16358,
+      "bz2_bytes": 16785,
+      "lzma_bytes": 16476
+    },
+    {
+      "case": {
+        "construction": "second-order",
+        "rules": [
+          7
+        ],
+        "radius": 3,
+        "width": 256,
+        "steps": 1024,
+        "seed": 260,
+        "burn_in": 0,
+        "max_steps": 8192,
+        "kind": "radius-3"
+      },
+      "data_bytes": 32832,
+      "true_program_bytes": null,
+      "found": false,
+      "program_bytes": null,
+      "exact": false,
+      "rule_matches_on_observed": false,
+      "depth_found": null,
+      "seconds": 0.052566122001735494,
+      "zlib_bytes": 32194,
+      "bz2_bytes": 32704,
+      "lzma_bytes": 32576
+    }
+  ]
+}

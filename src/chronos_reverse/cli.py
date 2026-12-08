@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import typer
@@ -134,14 +135,17 @@ def bench(
     quick: bool = typer.Option(False, "--quick", help="CI configuration (under 2 minutes)."),
     full: bool = typer.Option(False, "--full", help="Full configuration (local)."),
     out: Path = typer.Option(Path("results/mbb.json"), "--out", help="Where to write the MBB file."),
+    jobs: int = typer.Option(min(8, os.cpu_count() or 1), "--jobs", help="Worker processes."),
 ) -> None:
-    """Run the Meaning Budget Benchmark."""
+    """Run the Meaning Budget Benchmark; per-case details go to bench_details.json beside --out."""
     if quick == full:
         raise typer.BadParameter("pass exactly one of --quick or --full")
-    doc = bench_mod.run(quick=quick)
+    results, negs = bench_mod.run_details(quick=quick, jobs=jobs)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(doc, indent=2) + "\n")
-    typer.echo(f"wrote {out}")
+    out.write_text(json.dumps(bench_mod.mbb(results, quick), indent=2) + "\n")
+    details = out.parent / "bench_details.json"
+    details.write_text(json.dumps(bench_mod.details_doc(results, negs, quick), indent=2) + "\n")
+    typer.echo(f"wrote {out} and {details}")
 
 
 @app.command()

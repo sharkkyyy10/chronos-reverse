@@ -12,3 +12,42 @@ Everything below differs from `docs/BUILD_PLAN.md`, with the reason.
 ## Python package
 
 - **Extra module `rng.py`:** the single seeded-randomness helper (`rng(seed)`) the principles require.
+- **Extra module `generate.py`:** builds the known-generator test data (tiny seed, optional burn-in)
+  shared by the CLI, the tests and the benchmark.
+- **Extra script `scripts/make_fixtures.py`:** draws the PNG and WAV negative controls, so their
+  provenance is plain. The text control is two public-domain texts typed in.
+
+## Search (section 6)
+
+- **Rules are read from the data, not ranked by enumeration.** In the second-order form every
+  interior row gives `f(x[t]) = x[t+1] XOR x[t-1]`, so the rule's truth table is visible: each
+  neighbourhood's output is read off, and a single neighbourhood seen with both outputs rejects the
+  radius outright. This covers all 2^32 radius-2 tables (the plan's enumeration cannot) and needs
+  no DL ranking to identify the rule. The Feistel form exposes `F_k(R[t]) = R[t+1] XOR L[t]` the same
+  way, one table per schedule phase (period ≤ 8).
+- **Ranking and the top 16 still apply, to the free table entries.** Neighbourhoods that never
+  occur in the data leave entries free; those completions are ranked by DL slope over 64 backward
+  steps beyond the first row, and only the top 16 get the full run. The suffix check (last 64
+  rows) runs first, as the plan says, and rejects most widths before the full data is touched.
+- **The data region is checked in bulk.** Running backwards through known rows can only reproduce
+  them, so those steps are replaced by one vectorised consistency check; `--max-steps` still counts
+  them, and data longer than `--max-steps` rows is checked in full with no steps beyond its start.
+- **Widths:** the plan lists "divisors of the length in 32–4096, plus power-of-two widths". A
+  width that does not divide the bit length cannot be reproduced exactly, so only divisors are
+  searched (the power-of-two divisors are among them).
+- **`--jobs` parallelises across (width, construction, radius) tasks**, not across rules, because
+  rules are no longer enumerated.
+- **Seed DL is measured on the packed uint64 words**, the same bytes the `.crev` container stores,
+  so the minimum-DL state tracked during search has exactly the size the container will have.
+
+## Benchmark (section 8)
+
+- **Out-of-space positives:** the full benchmark adds 16 generated cases the search space does
+  not contain (first-order rules 30, 90, 110 and 184, and radius-3 second-order rules), so the
+  curve shows where recovery stops rather than a trivial 100%.
+- **Extra negative control:** rule 30 output with one bit flipped, which shows that recovery is
+  exact or nothing.
+- **Details file:** `bench` also writes `bench_details.json` beside the MBB file (per-case results
+  and the negative controls); the README and site numbers come from it and from `mbb.json`.
+- **Python versions:** results were produced on Python 3.14 locally; CI runs 3.12 as the plan's
+  workflow specifies.

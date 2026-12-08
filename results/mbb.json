@@ -2,7 +2,7 @@
   "mbb_version": 1,
   "protocol": "chronos-reverse",
   "protocol_version": "0.1.0",
-  "task": "exact_regeneration",
+  "task": "exact_regeneration_of_reversible_ca_data",
   "quality_metric": "exact_recovery_rate",
   "budget_unit": "bytes",
   "runs": [
@@ -10,25 +10,95 @@
       "method": "ours",
       "points": [
         {
-          "budget": 512,
+          "budget": 32,
           "quality": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0,
-          "n": 16
+          "n": 160
+        },
+        {
+          "budget": 40,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 48,
+          "quality": 0.53125,
+          "ci_low": 0.45,
+          "ci_high": 0.6125,
+          "n": 160
+        },
+        {
+          "budget": 56,
+          "quality": 0.9,
+          "ci_low": 0.85,
+          "ci_high": 0.94375,
+          "n": 160
+        },
+        {
+          "budget": 64,
+          "quality": 0.9,
+          "ci_low": 0.85,
+          "ci_high": 0.9375,
+          "n": 160
+        },
+        {
+          "budget": 96,
+          "quality": 0.9,
+          "ci_low": 0.85625,
+          "ci_high": 0.94375,
+          "n": 160
+        },
+        {
+          "budget": 128,
+          "quality": 0.9,
+          "ci_low": 0.85,
+          "ci_high": 0.94375,
+          "n": 160
+        },
+        {
+          "budget": 256,
+          "quality": 0.9,
+          "ci_low": 0.85,
+          "ci_high": 0.94375,
+          "n": 160
         },
         {
           "budget": 1024,
-          "quality": 1.0,
-          "ci_low": 1.0,
-          "ci_high": 1.0,
-          "n": 16
+          "quality": 0.9,
+          "ci_low": 0.85,
+          "ci_high": 0.94375,
+          "n": 160
         },
         {
-          "budget": 2048,
-          "quality": 1.0,
-          "ci_low": 1.0,
-          "ci_high": 1.0,
-          "n": 16
+          "budget": 4096,
+          "quality": 0.9,
+          "ci_low": 0.85,
+          "ci_high": 0.94375,
+          "n": 160
+        },
+        {
+          "budget": 16384,
+          "quality": 0.9,
+          "ci_low": 0.85625,
+          "ci_high": 0.9439062499999998,
+          "n": 160
+        },
+        {
+          "budget": 65536,
+          "quality": 0.9,
+          "ci_low": 0.85,
+          "ci_high": 0.94375,
+          "n": 160
+        },
+        {
+          "budget": 262144,
+          "quality": 0.9,
+          "ci_low": 0.85,
+          "ci_high": 0.94375,
+          "n": 160
         }
       ]
     },
@@ -36,51 +106,287 @@
       "method": "baseline:zlib-9",
       "points": [
         {
-          "budget": 512,
+          "budget": 32,
           "quality": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0,
-          "n": 16
+          "n": 160
+        },
+        {
+          "budget": 40,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 48,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 56,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 64,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 96,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 128,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 256,
+          "quality": 0.00625,
+          "ci_low": 0.0,
+          "ci_high": 0.01875,
+          "n": 160
         },
         {
           "budget": 1024,
-          "quality": 0.0,
-          "ci_low": 0.0,
-          "ci_high": 0.0,
-          "n": 16
+          "quality": 0.1,
+          "ci_low": 0.05625,
+          "ci_high": 0.15,
+          "n": 160
         },
         {
-          "budget": 2048,
+          "budget": 4096,
+          "quality": 0.20625,
+          "ci_low": 0.15,
+          "ci_high": 0.275,
+          "n": 160
+        },
+        {
+          "budget": 16384,
+          "quality": 0.60625,
+          "ci_low": 0.525,
+          "ci_high": 0.68125,
+          "n": 160
+        },
+        {
+          "budget": 65536,
+          "quality": 0.96875,
+          "ci_low": 0.94375,
+          "ci_high": 0.99375,
+          "n": 160
+        },
+        {
+          "budget": 262144,
           "quality": 1.0,
           "ci_low": 1.0,
           "ci_high": 1.0,
-          "n": 16
+          "n": 160
         }
       ]
     },
     {
-      "method": "baseline:lzma",
+      "method": "baseline:bz2-9",
       "points": [
         {
-          "budget": 512,
+          "budget": 32,
           "quality": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0,
-          "n": 16
+          "n": 160
+        },
+        {
+          "budget": 40,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 48,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 56,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 64,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 96,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 128,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 256,
+          "quality": 0.0125,
+          "ci_low": 0.0,
+          "ci_high": 0.03125,
+          "n": 160
         },
         {
           "budget": 1024,
-          "quality": 0.0,
-          "ci_low": 0.0,
-          "ci_high": 0.0,
-          "n": 16
+          "quality": 0.05,
+          "ci_low": 0.01875,
+          "ci_high": 0.0875,
+          "n": 160
         },
         {
-          "budget": 2048,
+          "budget": 4096,
+          "quality": 0.2,
+          "ci_low": 0.14375,
+          "ci_high": 0.26875,
+          "n": 160
+        },
+        {
+          "budget": 16384,
+          "quality": 0.53125,
+          "ci_low": 0.45,
+          "ci_high": 0.6125,
+          "n": 160
+        },
+        {
+          "budget": 65536,
+          "quality": 0.96875,
+          "ci_low": 0.94375,
+          "ci_high": 0.99375,
+          "n": 160
+        },
+        {
+          "budget": 262144,
           "quality": 1.0,
           "ci_low": 1.0,
           "ci_high": 1.0,
-          "n": 16
+          "n": 160
+        }
+      ]
+    },
+    {
+      "method": "baseline:lzma-9",
+      "points": [
+        {
+          "budget": 32,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 40,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 48,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 56,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 64,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 96,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 128,
+          "quality": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160
+        },
+        {
+          "budget": 256,
+          "quality": 0.0125,
+          "ci_low": 0.0,
+          "ci_high": 0.03125,
+          "n": 160
+        },
+        {
+          "budget": 1024,
+          "quality": 0.1375,
+          "ci_low": 0.0875,
+          "ci_high": 0.19375,
+          "n": 160
+        },
+        {
+          "budget": 4096,
+          "quality": 0.24375,
+          "ci_low": 0.18125,
+          "ci_high": 0.3125,
+          "n": 160
+        },
+        {
+          "budget": 16384,
+          "quality": 0.59375,
+          "ci_low": 0.5125,
+          "ci_high": 0.66875,
+          "n": 160
+        },
+        {
+          "budget": 65536,
+          "quality": 0.96875,
+          "ci_low": 0.94375,
+          "ci_high": 0.99375,
+          "n": 160
+        },
+        {
+          "budget": 262144,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 160
         }
       ]
     }

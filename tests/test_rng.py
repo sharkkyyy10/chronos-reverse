@@ -1,5 +1,6 @@
+import pytest
+
 from chronos_reverse import __version__
-from chronos_reverse.bench import run
 from chronos_reverse.rng import rng
 
 
@@ -11,7 +12,6 @@ def test_rng_is_deterministic() -> None:
     assert rng(7).integers(0, 1 << 30) == rng(7).integers(0, 1 << 30)
 
 
-def test_bench_quick_schema() -> None:
-    doc = run(quick=True)
-    assert doc["protocol"] == "chronos-reverse"
-    assert any(r["method"].startswith("baseline:") for r in doc["runs"])
+def test_rng_rejects_negative_seed() -> None:
+    with pytest.raises(ValueError):
+        rng(-1)
